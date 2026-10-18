@@ -387,11 +387,13 @@ Compose:
           Blue: Blue arc
           Red: Red arc
           Green: Green arc
+          Gray: Gray arc
         ArcAlt: 
           Name: Arc (alt)
           Blue: Blue arc
           Red: Red arc
           Green: Green arc
+          Gray: Gray arc
         Sky: Sky
         Tap: Tap
         Hold: Hold
@@ -684,6 +686,7 @@ Compose:
         Blue: Blue
         Red: Red
         Green: Green
+        Gray: Gray
         Custom: Custom
         AddArcColor: Add arc color
         NoProjectLoaded: |-
@@ -705,6 +708,13 @@ Compose:
         MiraiConflict: Mirai Conflict
         Dynamix: Dynamix
         Black: Black
+        DarkLephon: Dark Lephon
+        TouhouBullet: Touhou Bullet
+        TouhouLight: Touhou Light
+        UndertaleConflict: Undertale Conflict
+        UndertaleLight: Undertale Light
+        MaculaConflict: Macula Conflict
+        MaculaLight: Macula Light
         Nijuusei: Nijuusei
         Rei: Rei
         DarkVs: DarkVs
@@ -719,6 +729,7 @@ Compose:
         Future: Future
         Eternal: Eternal
         Beyond: Beyond
+        Inscribed: Inscribed
     Timeline:
       Label:
         Offset: Offset
