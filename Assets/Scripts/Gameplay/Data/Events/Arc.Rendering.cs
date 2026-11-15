@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ArcCreate.Gameplay.Judgement;
 using ArcCreate.Gameplay.Utility;
@@ -39,6 +40,17 @@ namespace ArcCreate.Gameplay.Data
 
         public string Sfx { get; set; }
 
+        public float ArcResolutionMultiplier
+        {
+            get => arcRes;
+            set
+            {
+                if (value < 0) value = 1;
+                arcRes = value;
+            }
+        }
+        private float arcRes = 1.0f;
+
         public ArcLineType LineType { get; set; }
 
         public Arc NextArc { get; set; }
@@ -61,7 +73,7 @@ namespace ArcCreate.Gameplay.Data
         }
 
         public float SegmentLength
-            => ArcFormula.CalculateArcSegmentLength(EndTiming - Timing, TimingGroupInstance.GroupProperties.ArcResolution);
+            => ArcFormula.CalculateArcSegmentLength(EndTiming - Timing, TimingGroupInstance.GroupProperties.ArcResolution * ArcResolutionMultiplier);
 
         public bool ShouldDrawHeightIndicator => !IsTrace && (YStart != YEnd || IsFirstArcOfGroup);
 
@@ -70,6 +82,8 @@ namespace ArcCreate.Gameplay.Data
         public bool IsFirstArcOfGroup => PreviousArc == null;
 
         public bool IsFirstArcOfBranch => PreviousArc == null || PreviousArc.NextArc != this;
+        
+        public bool IsLastArcOfGroup => NextArc == null;
 
         public float CurrentDepth { get; private set; }
 
@@ -88,6 +102,7 @@ namespace ArcCreate.Gameplay.Data
                 IsTrace = IsTrace,
                 TimingGroup = TimingGroup,
                 Sfx = Sfx,
+                ArcResolutionMultiplier = ArcResolutionMultiplier,
             };
 
             return arc;
@@ -106,6 +121,7 @@ namespace ArcCreate.Gameplay.Data
             IsTrace = n.IsTrace;
             TimingGroup = n.TimingGroup;
             Sfx = n.Sfx;
+            ArcResolutionMultiplier = n.ArcResolutionMultiplier;
             foreach (var at in ArcTaps)
             {
                 at.TimingGroup = n.TimingGroup;
@@ -187,6 +203,11 @@ namespace ArcCreate.Gameplay.Data
 
             Color color = groupProperties.Color;
             color.a *= Mathf.Min(alpha, arcGroupAlpha);
+            float baseAlpha = color.a;
+            if (!IsTrace)
+            {
+                color.a *= ArcFormula.CalculateFadeOutAlpha(z-5);
+            }
 
             int clipToTiming;
             double clipToFloorPosition;
@@ -250,10 +271,13 @@ namespace ArcCreate.Gameplay.Data
                 }
                 else
                 {
-                    Services.Render.DrawArcSegment(Color, highlight, matrix * bodyMatrix, color, IsSelected, redArcValue, basePos.y + segment.EndPosition.y, depth);
+                    Color colorNew = color;
+                    colorNew.a = baseAlpha * ArcFormula.CalculateFadeOutAlpha(zPos-5);
+                    Services.Render.DrawArcSegment(Color, highlight, matrix * bodyMatrix, colorNew, IsSelected, redArcValue, basePos.y + segment.EndPosition.y, depth);
+                    Color colorShadow = new Color(1, 1, 1, colorNew.a); // have to make another copy here so the alpha works (but it's struct wtf??)
                     if (!groupProperties.NoShadow)
-                    {
-                        Services.Render.DrawArcShadow(matrix * shadowMatrix, color, cornerOffset);
+                    {   
+                        Services.Render.DrawArcShadow(matrix * shadowMatrix, colorShadow, cornerOffset);
                     }
                 }
             }
@@ -261,7 +285,9 @@ namespace ArcCreate.Gameplay.Data
             if (!groupProperties.NoHeightIndicator && (clipToTiming <= Timing || groupProperties.NoClip) && ShouldDrawHeightIndicator)
             {
                 Matrix4x4 heightIndicatorMatrix = Matrix4x4.Scale(new Vector3(1, pos.y - (Values.TraceMeshOffset / 2), 1));
-                Services.Render.DrawHeightIndicator(matrix * heightIndicatorMatrix, heightIndicatorColor * groupProperties.Color);
+                Color hiColor = heightIndicatorColor * groupProperties.Color;
+                hiColor.a *= color.a;
+                Services.Render.DrawHeightIndicator(matrix * heightIndicatorMatrix, hiColor);
             }
 
             if (!groupProperties.NoHead && (clipToTiming <= Timing || groupProperties.NoClip) && IsFirstArcOfGroup)
@@ -376,6 +402,27 @@ namespace ArcCreate.Gameplay.Data
             }
 
             return WorldXAt(timing);
+        }
+
+        public float WorldSegmentedYAt(int timing)
+        {
+            for (int i = 0; i < segments.Count; i++)
+            {
+                var seg = segments[i];
+                if (seg.Timing <= timing && timing <= seg.EndTiming)
+                {
+                    if (seg.Timing == seg.EndTiming)
+                    {
+                        return seg.StartPosition.y + ArcFormula.ArcYToWorld(YStart);
+                    }
+
+                    float dy = (seg.EndPosition - seg.StartPosition).y;
+                    float dt = (float)(timing - seg.Timing) / (seg.EndTiming - seg.Timing);
+                    return seg.StartPosition.y + (dt * dy) + ArcFormula.ArcYToWorld(YStart);
+                }
+            }
+
+            return WorldYAt(timing);
         }
 
         public Vector3 WorldSegmentedPosAt(int timing)
@@ -548,16 +595,36 @@ namespace ArcCreate.Gameplay.Data
                 {
                     float approach = Mathf.Clamp(1 - (Mathf.Abs(z) / Values.TrackLengthForward), 0, 1);
                     float size = Values.ArcCapSize + (Values.ArcCapSizeAdditionMax * (1 - approach));
-
+                    
                     Vector3 capPos = -(fallDirection * z);
                     Vector3 scale = new Vector3(size, size, 1);
-                    Vector4 color = new Color(1, 1, 1, IsTrace ? 0 : approach);
+                    Vector4 color = new Color(1, 1, 1, IsTrace ? 0 : (approach * Values.ArcCapAlpha));
 
                     return (true, Matrix4x4.TRS(capPos, Quaternion.identity, scale), color);
                 }
                 else
                 {
                     return (false, default, default);
+                }
+            }
+            
+            bool isValidLength = EndTiming - Timing > 1;
+            if (currentTiming >= EndTiming && (Math.Abs(currentFloorPosition) < 100 || z != 0 ))
+            {
+                if (IsLastArcOfGroup && isValidLength && !isControllerMode)
+                {
+                    float approach = Mathf.Clamp(1 - ((currentTiming - EndTiming) / (float)Values.ArcCapFadeoutDuration), 0, 1);
+                    //Debug.Log(string.Format("{0}: {1}, (currently at {2})", EndTiming, approach, currentTiming));
+                    float size = IsTrace ? Values.TraceCapSize : Values.ArcCapSize;
+                    
+                    Vector3 arcStartPos = new Vector3(WorldXAt(Timing), WorldYAt(Timing), 0);
+                    Vector3 arcEndPos = new Vector3(WorldXAt(EndTiming), WorldYAt(EndTiming), 0);
+
+                    Vector3 capPos = (arcEndPos - arcStartPos) - (fallDirection * z);
+                    Vector3 scale = new Vector3(size, size, 1);
+                    Vector4 color = new Color(1, 1, 1, approach * (IsTrace ? Values.TraceCapAlpha : Values.ArcCapAlpha));
+
+                    return (true, Matrix4x4.TRS(capPos, Quaternion.identity, scale), color);
                 }
             }
 

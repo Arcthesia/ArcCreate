@@ -33,8 +33,11 @@ namespace ArcCreate.Gameplay.Data
             JudgementOffsetZ = raw.JudgementOffsetZ;
             JudgementSizeX = raw.JudgementSizeX;
             JudgementSizeY = raw.JudgementSizeY;
+            SloppyJudgement = raw.SloppyJudgement;
+            EarlyJudgement = raw.EarlyJudgement;
             ArcResolution = raw.ArcResolution;
             DropRate = raw.DropRate;
+            DropRateSC = raw.DropRate;
             Editable = raw.Editable;
             Autoplay = raw.Autoplay;
             foreach (var pair in raw.JudgementMaps)
@@ -91,9 +94,26 @@ namespace ArcCreate.Gameplay.Data
 
         public float JudgementOffsetZ { get; set; } = 0;
 
+        public bool SloppyJudgement { get; set; } = false;
+        public bool EarlyJudgement { get; set; } = false;
+
         public float ArcResolution { get; set; } = 1;
 
-        public float DropRate { get; set; } = 0;
+        public float DropRate { get; set; } = float.NaN;
+
+        public float DropRateSC
+        {
+            get
+            {
+                if (!float.IsNaN(DropRate)) // DropRate is set in timinggroup flag
+                {
+                    return DropRate;
+                }
+                return dropRateSC; // fallback to scenecontrol DropRate
+            }
+            set  => dropRateSC = value;
+        }
+        private float dropRateSC = float.NaN; // backing field for DropRateSC
 
         public float SCAngleX { get; set; } = 0;
 
@@ -152,6 +172,7 @@ namespace ArcCreate.Gameplay.Data
                 NoClip = NoClip,
                 NoArcCap = NoArcCap,
                 NoConnection = NoConnection,
+                DropRate = DropRate,
                 AngleX = AngleX,
                 AngleY = AngleY,
                 JudgementOffsetX = JudgementOffsetX,
@@ -159,8 +180,9 @@ namespace ArcCreate.Gameplay.Data
                 JudgementOffsetZ = JudgementOffsetZ,
                 JudgementSizeX = JudgementSizeX,
                 JudgementSizeY = JudgementSizeY,
+                SloppyJudgement = SloppyJudgement,
+                EarlyJudgement = EarlyJudgement,
                 ArcResolution = ArcResolution,
-                DropRate = DropRate,
                 Autoplay = Autoplay,
                 IgnoreMirror = IgnoreMirror,
             };

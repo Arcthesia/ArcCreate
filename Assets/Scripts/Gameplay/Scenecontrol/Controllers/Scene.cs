@@ -361,15 +361,6 @@ namespace ArcCreate.Gameplay.Scenecontrol
 
             spriteCache.Clear();
 
-            foreach (var pair in noteGroups)
-            {
-                if (pair.Value != null)
-                {
-                    // clear previous dropRate prop
-                    pair.Value.UpdateDropRate(0);
-                }
-            }
-
             noteGroups.Clear();
         }
 
@@ -907,7 +898,7 @@ namespace ArcCreate.Gameplay.Scenecontrol
                 {
                     Debug.LogError(e);
                     throw new IOException(I18n.S(
-                        "Gameplay.Exception.ScenecontrolCantLoadSprite",
+                        "Gameplay.Exception.ScenecontrolSprite",
                         new Dictionary<string, object>()
                             {
                                 { "Path", definition.Uri },

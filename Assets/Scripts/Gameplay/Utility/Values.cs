@@ -9,7 +9,7 @@ namespace ArcCreate.Gameplay
         public const float TrackLengthBackward = 53.5f;
         public const float MinInputLaneZ = TrackLengthForward / 20f;
         public const float LaneWidth = 4.25f;
-        public const float NoteFadeOutLength = 10;
+        public const float NoteFadeOutLength = 20;
         public const float ArcY0 = 1f;
         public const float ArcY1 = 5.5f;
 
@@ -25,6 +25,7 @@ namespace ArcCreate.Gameplay
         public const int PerfectJudgeWindow = 50;
         public const int MaxJudgeWindow = 25;
         public const int HoldMissLateJudgeWindow = 240;
+        public const int LongNoteMaxJudgeWindow = 250;
 
         // Visual
         public const int HoldFlashCycle = 4;
@@ -49,6 +50,7 @@ namespace ArcCreate.Gameplay
         public const float ArcCapSizeAdditionMax = 0.5f;
         public const float TraceCapSize = 0.21f;
         public const float ArcCapAlpha = 1f;
+        public const int ArcCapFadeoutDuration = 120;
         public const float TraceCapAlpha = 0.5f;
         public const float TraceAlpha = 0.4779405f;
         public const int HoldHighlightPersistDuration = 50;
@@ -85,6 +87,7 @@ namespace ArcCreate.Gameplay
         public const string BeatlinePoolName = "beatline";
         public const string TapParticlePoolName = "tapparticle";
         public const string ArcParticlePoolName = "arcparticle";
+        public const string OldArcParticlePoolName = "oldarcparticle";
         public const string HoldParticlePoolName = "holdparticle";
 
         // I sure hope no charter will make use of lane -2147483648

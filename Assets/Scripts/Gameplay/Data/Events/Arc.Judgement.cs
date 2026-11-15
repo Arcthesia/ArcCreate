@@ -1,7 +1,4 @@
-using System.Collections.Generic;
-using System.Linq;
 using ArcCreate.Gameplay.Judgement;
-using ArcCreate.Gameplay.Utility;
 using UnityEngine;
 
 namespace ArcCreate.Gameplay.Data
@@ -54,29 +51,27 @@ namespace ArcCreate.Gameplay.Data
             bpm = System.Math.Abs(bpm);
             TimeIncrement = (bpm >= 255 ? 60_000 : 30_000) / bpm / Values.TimingPointDensity;
 
-            int count = (int)(duration / TimeIncrement);
-            int whatTheFuckDoesThisMean = (IsFirstArcOfGroup ? 0 : 1) ^ 1;
-            if (count <= whatTheFuckDoesThisMean)
+            int totalCombo = (int)(duration / TimeIncrement);
+            int comboModifier = (IsFirstArcOfGroup ? 0 : 1) ^ 1;
+            if (totalCombo <= comboModifier)
             {
                 TotalCombo = 1;
                 FirstJudgeTime = Timing + (duration / 2);
             }
             else
             {
-                TotalCombo = count - whatTheFuckDoesThisMean;
-                FirstJudgeTime = Timing + (whatTheFuckDoesThisMean * TimeIncrement);
+                TotalCombo = totalCombo - comboModifier;
+                FirstJudgeTime = Timing + (comboModifier * TimeIncrement);
             }
         }
 
         public void UpdateJudgement(int currentTiming, GroupProperties groupProperties)
         {
-            if (!IsTrace && currentTiming >= Timing && Timing < EndTiming
-                && !groupProperties.NoInput // no judgement for noinput arcs
-               )
+            int timing = groupProperties.EarlyJudgement ? Timing - Values.PerfectJudgeWindow : Timing;
+            if (!IsTrace && currentTiming >= timing && Timing < EndTiming)
             {
                 RequestJudgement(groupProperties);
             }
-
             if (!IsTrace && currentTiming >= Timing && Timing < EndTiming && !highlightRequestSent)
             {
                 RequestHighlight(currentTiming, groupProperties);
@@ -88,8 +83,6 @@ namespace ArcCreate.Gameplay.Data
 
         public void ProcessArcJudgement(bool isExpired, bool isJudgement, GroupProperties props)
         {
-            if (props.NoInput) return; // noinput notes don't respond to any input
-            
             int currentTiming = Services.Audio.ChartTiming;
             highlightRequestSent = false;
             float x = WorldXAt(currentTiming);
@@ -109,7 +102,7 @@ namespace ArcCreate.Gameplay.Data
                         spawnedParticleThisFrame = true;
                     }
 
-                    Services.Score.ProcessJudgement(result, Option<int>.None());
+                    Services.Score.ProcessJudgement(TimingGroup, result, Option<int>.None());
                 }
             }
             else if (currentTiming <= EndTiming + Values.HoldMissLateJudgeWindow)
@@ -131,7 +124,7 @@ namespace ArcCreate.Gameplay.Data
                         spawnedParticleThisFrame = true;
                     }
 
-                    Services.Score.ProcessJudgement(result, Option<int>.None());
+                    Services.Score.ProcessJudgement(TimingGroup, result, Option<int>.None());
                 }
             }
         }
@@ -141,10 +134,17 @@ namespace ArcCreate.Gameplay.Data
             for (int t = numJudgementRequestsSent; t < TotalCombo; t++)
             {
                 int timing = (int)System.Math.Round(Timing + (t * TimeIncrement));
-                int lateTiming = (int)System.Math.Round(FirstJudgeTime + ((t+4) * TimeIncrement));
+                int startTiming = props.EarlyJudgement && t == 0 ? timing - Values.PerfectJudgeWindow : timing;
+                float timeIncrement = Mathf.Min((float)TimeIncrement, (float)Values.LongNoteMaxJudgeWindow);
+                if (!Mathf.Approximately(XStart, XEnd) && t==0)
+                {
+                    // Arcs have different timing increment on first combo when x1!=x2
+                    timeIncrement = Mathf.Min((float)TimeIncrement*0.25f, (float)Values.LongNoteMaxJudgeWindow);
+                }
+                int lateTiming = (int)System.Math.Round(FirstJudgeTime + (t+2) * timeIncrement);
                 Services.Judgement.Request(new ArcJudgementRequest()
                 {
-                    StartAtTiming = timing - Values.GoodJudgeWindow,
+                    StartAtTiming = startTiming,
                     ExpireAtTiming = lateTiming,
                     AutoAtTiming = timing,
                     Arc = this,

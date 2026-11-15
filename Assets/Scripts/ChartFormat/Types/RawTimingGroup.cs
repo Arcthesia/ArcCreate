@@ -34,7 +34,7 @@ namespace ArcCreate.ChartFormat
 
         public float ArcResolution { get; set; } = 1;
 
-        public float DropRate { get; set; } = 0;
+        public float DropRate { get; set; } = float.NaN;
 
         public float AngleX { get; set; } = 0;
 
@@ -49,6 +49,8 @@ namespace ArcCreate.ChartFormat
         public float JudgementOffsetY { get; set; } = 0;
 
         public float JudgementOffsetZ { get; set; } = 0;
+        public bool SloppyJudgement { get; set; } = false;
+        public bool EarlyJudgement { get; set; } = false;
 
         public SideOverride Side { get; set; } = SideOverride.None;
 
@@ -201,6 +203,12 @@ namespace ArcCreate.ChartFormat
                         case "ignoremirror":
                             tg.IgnoreMirror = true;
                             break;
+                        case "sloppyjudge":
+                            tg.SloppyJudgement = true;
+                            break;
+                        case "earlyjudge":
+                            tg.EarlyJudgement = true;
+                            break;
                         case "autoplay":
                             tg.Autoplay = true;
                             break;
@@ -309,6 +317,16 @@ namespace ArcCreate.ChartFormat
                 opts.Add("ignoremirror");
             }
 
+            if (SloppyJudgement)
+            {
+                opts.Add("sloppyjudge");
+            }
+
+            if (EarlyJudgement)
+            {
+                opts.Add("earlyjudge");
+            }
+
             if (Autoplay)
             {
                 opts.Add("autoplay");
@@ -393,7 +411,7 @@ namespace ArcCreate.ChartFormat
                 opts.Add($"arcresolution={ArcResolution:f1}");
             }
 
-            if (DropRate > 0)
+            if (!float.IsNaN(DropRate))
             {
                 opts.Add($"droprate={DropRate:f1}");
             }

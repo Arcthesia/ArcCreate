@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using System.Linq;
 using UnityEngine;
 
 namespace ArcCreate
@@ -7,11 +8,12 @@ namespace ArcCreate
     public static class Settings
     {
         public static readonly StringSetting Locale = new StringSetting("System.Locale", null);
-
+        
         // Gameplay
         public static readonly IntSetting DropRate = new IntSetting("DropRate", 150, 0);
         public static readonly BoolSetting ShowEarlyLatePerfect = new BoolSetting("ShowEarlyLate", true);
         public static readonly BoolSetting EnableColorblind = new BoolSetting("EnableColorblind", false);
+        public static readonly BoolSetting ClassicArcParticle = new BoolSetting("ClassicArcParticle", false);
         public static readonly IntSetting FrPmIndicatorPosition = new IntSetting(
             "IndicatorPosition",
             (int)(Application.isMobilePlatform ? FrPmPosition.Middle : FrPmPosition.Off));
@@ -90,10 +92,9 @@ namespace ArcCreate
         {
             if (Application.isMobilePlatform)
             {
-                LimitFrameRate.OnValueChanged.AddListener((value) => Application.targetFrameRate = value ? 60 : Screen.currentResolution.refreshRate);
-                Application.targetFrameRate = LimitFrameRate.Value ? 60 : Screen.currentResolution.refreshRate;
-
-                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = 60;
+                LimitFrameRate.OnValueChanged.AddListener((value) => QualitySettings.vSyncCount = value ? 0 : 1);
+                QualitySettings.vSyncCount = LimitFrameRate.Value ? 0 : 1;
             }
             else
             {

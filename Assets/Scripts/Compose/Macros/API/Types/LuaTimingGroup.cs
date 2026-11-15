@@ -42,6 +42,9 @@ namespace ArcCreate.Compose.Macros
 
         public bool FadingHolds { get; set; }
 
+        public bool SloppyJudgement { get; set; }
+        public bool EarlyJudgement { get; set; }
+
         public bool IgnoreMirror { get; set; }
 
         public bool Autoplay { get; set; }
@@ -123,9 +126,12 @@ namespace ArcCreate.Compose.Macros
                 NoArcCap = NoArcCap,
                 NoConnection = NoConnection,
                 FadingHolds = FadingHolds,
+                SloppyJudgement = SloppyJudgement,
+                EarlyJudgement = EarlyJudgement,
                 IgnoreMirror = IgnoreMirror,
                 Autoplay = Autoplay,
                 ArcResolution = ArcResolution,
+                DropRate = DropRate,
                 AngleX = AngleX,
                 AngleY = AngleY,
                 JudgementSizeX = JudgementSizeX,
@@ -205,6 +211,8 @@ namespace ArcCreate.Compose.Macros
             JudgementOffsetZ = raw.JudgementOffsetZ;
             JudgementMaps = judgementMaps;
             FadingHolds = raw.FadingHolds;
+            SloppyJudgement = raw.SloppyJudgement;
+            EarlyJudgement = raw.EarlyJudgement;
             Autoplay = raw.Autoplay;
             ArcResolution = raw.ArcResolution;
             AngleX = raw.AngleX;

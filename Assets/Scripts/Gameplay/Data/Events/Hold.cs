@@ -14,6 +14,7 @@ namespace ArcCreate.Gameplay.Data
         private bool tapJudgementRequestSent = false;
         private bool holdHighlightRequestSent = false;
         private int longParticleUntil = int.MinValue;
+        private int lastHitTime = int.MinValue;
         private int numHoldJudgementRequestsSent = 0;
         private bool spawnedParticleThisFrame = false;
         private Texture texture;
@@ -46,6 +47,7 @@ namespace ArcCreate.Gameplay.Data
             locked = true;
             highlight = false;
             longParticleUntil = int.MinValue;
+            lastHitTime = int.MinValue;
             tapJudgementRequestSent = false;
             numHoldJudgementRequestsSent = ComboAt(timing);
             holdHighlightRequestSent = false;
@@ -72,7 +74,7 @@ namespace ArcCreate.Gameplay.Data
             if (count <= 1)
             {
                 TotalCombo = 1;
-                FirstJudgeTime = Timing + (duration / 2);
+                FirstJudgeTime = Timing;
             }
             else
             {
@@ -119,8 +121,6 @@ namespace ArcCreate.Gameplay.Data
 
         public void UpdateJudgement(int currentTiming, GroupProperties groupProperties)
         {
-            if (groupProperties.NoInput) return; // no judgement nor highlight should be performed for noinput notes
-
             if (currentTiming >= Timing - Values.MissJudgeWindow && locked && !tapJudgementRequestSent)
             {
                 RequestTapJudgement(groupProperties);
@@ -152,10 +152,7 @@ namespace ArcCreate.Gameplay.Data
             float clipZ = z;
             if ((!locked || groupProperties.NoInput) && !groupProperties.NoClip)
             {
-                if (Timing <= currentTiming)
-                {
-                    clipZ = 0;
-                }
+                clipZ = 0;
 
                 if ((currentFloorPosition - FloorPosition) / (EndFloorPosition - FloorPosition) > 1.0)
                 {
@@ -187,8 +184,8 @@ namespace ArcCreate.Gameplay.Data
                 {
                     if (groupProperties.FadingHolds)
                     {
-                        int lastHit = Mathf.Max(longParticleUntil, Timing);
-                        float t = (float)(currentTiming - lastHit - Values.FadingHoldsFadeDelay) / Values.FadingHoldsFadeDuration;
+                        int lastHit = Mathf.Max(lastHitTime + Values.HoldParticlePersistDuration, Timing);
+                        float t = (float)(currentTiming - Values.FadingHoldsFadeDelay - lastHit) / Values.FadingHoldsFadeDuration;
                         alpha = Mathf.Lerp(1, Values.MissedHoldAlphaScalar, t);
                     }
                     else
@@ -224,7 +221,7 @@ namespace ArcCreate.Gameplay.Data
         public void ProcessLaneTapJudgement(int offset, GroupProperties props)
         {
             int currentTiming = Services.Audio.ChartTiming;
-            if (currentTiming > EndTiming)
+            if (!props.SloppyJudgement && currentTiming - Time.unscaledDeltaTime * 1000 > EndTiming)
             {
                 return;
             }
@@ -233,22 +230,15 @@ namespace ArcCreate.Gameplay.Data
             tapJudgementRequestSent = false;
 
             longParticleUntil = currentTiming + Values.HoldParticlePersistDuration;
+            lastHitTime = currentTiming;
             highlight = true;
             Services.InputFeedback.LaneFeedback(Mathf.RoundToInt(Lane));
             Services.Particle.PlayHoldParticle(this, new Vector3(ArcFormula.LaneToWorldX(Lane), 0, 0) + props.CurrentJudgementOffset);
             Services.Hitsound.PlayTapHitsound(Timing);
-
-            // Extend the note back
-            if (currentTiming < Timing)
-            {
-                FloorPosition = TimingGroupInstance.GetFloorPosition(currentTiming);
-            }
         }
 
         public void ProcessLaneHoldJudgement(bool isExpired, bool isJudgement, GroupProperties props)
         {
-            if (props.NoInput) return; // noinput notes don't respond to any input
-            
             int currentTiming = Services.Audio.ChartTiming;
             if (!isJudgement)
             {
@@ -263,7 +253,7 @@ namespace ArcCreate.Gameplay.Data
 
                 if (isJudgement)
                 {
-                    Services.Score.ProcessJudgement(result, Option<int>.None());
+                    Services.Score.ProcessJudgement(TimingGroup, result, Option<int>.None());
                     if (!spawnedParticleThisFrame)
                     {
                         PlayParticle(result, props.CurrentJudgementOffset);
@@ -273,13 +263,14 @@ namespace ArcCreate.Gameplay.Data
             }
             else
             {
+                lastHitTime = currentTiming;
                 longParticleUntil = currentTiming + Values.HoldParticlePersistDuration;
                 highlight = true;
                 JudgementResult result = props.MapJudgementResult(JudgementResult.Max);
 
                 if (isJudgement)
                 {
-                    Services.Score.ProcessJudgement(result, Option<int>.None());
+                    Services.Score.ProcessJudgement(TimingGroup, result, Option<int>.None());
                     if (!spawnedParticleThisFrame)
                     {
                         PlayParticle(result, props.CurrentJudgementOffset);
@@ -293,7 +284,7 @@ namespace ArcCreate.Gameplay.Data
         {
             Services.Judgement.Request(new LaneTapJudgementRequest()
             {
-                ExpireAtTiming = EndTiming,
+                ExpireAtTiming = EndTiming + Values.GoodJudgeWindow,
                 AutoAtTiming = Timing,
                 Lane = Lane,
                 Receiver = this,
@@ -303,20 +294,39 @@ namespace ArcCreate.Gameplay.Data
 
         private void RequestHoldJudgement(GroupProperties props)
         {
-            for (int t = numHoldJudgementRequestsSent; t < TotalCombo; t++)
+            if (TotalCombo == 1 && numHoldJudgementRequestsSent == 0)
             {
-                int timing = (int)System.Math.Round(FirstJudgeTime + (t * TimeIncrement));
-
+                // special handling for hold with just 1 combo
+                int timing = Timing + ((EndTiming - Timing) / 2);
                 Services.Judgement.Request(new LaneHoldJudgementRequest()
                 {
-                    StartAtTiming = timing,
-                    ExpireAtTiming = timing + (int)(4*TimeIncrement),
-                    AutoAtTiming = timing,
+                    StartAtTiming = (int)(Timing - TimeIncrement),
+                    ExpireAtTiming = timing,
+                    AutoAtTiming = Timing,
                     Lane = Lane,
                     IsJudgement = true,
                     Receiver = this,
                     Properties = props,
                 });
+            }
+            else
+            {
+                for (int t = numHoldJudgementRequestsSent; t < TotalCombo; t++)
+                {
+                    int timing = (int)System.Math.Round(FirstJudgeTime + (t * TimeIncrement));
+                    float timeIncrement = Mathf.Min((float)TimeIncrement, (float)Values.LongNoteMaxJudgeWindow);
+
+                    Services.Judgement.Request(new LaneHoldJudgementRequest()
+                    {
+                        StartAtTiming = timing,
+                        ExpireAtTiming = timing + (int)(2 * timeIncrement),
+                        AutoAtTiming = timing,
+                        Lane = Lane,
+                        IsJudgement = true,
+                        Receiver = this,
+                        Properties = props,
+                    });
+                }
             }
 
             numHoldJudgementRequestsSent = TotalCombo;

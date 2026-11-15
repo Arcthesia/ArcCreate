@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using ArcCreate.Gameplay.Chart;
 using ArcCreate.Gameplay.Data;
 using UnityEngine;
 
@@ -60,15 +61,18 @@ namespace ArcCreate.Gameplay
             ZToFloorPosition(z, Services.Chart.GetTimingGroup(timingGroup).GroupProperties);
 
         public static double ZToFloorPosition(float z, GroupProperties groupProperties) =>
-            ZToFloorPosition(z, groupProperties.DropRate > 0 ? groupProperties.DropRate : Settings.DropRate.Value);
+            ZToFloorPosition(z, float.IsNaN(groupProperties.DropRateSC) ? Settings.DropRate.Value : groupProperties.DropRateSC);
 
         public static double ZToFloorPosition(float z, float dropRate) => (double)(z / dropRate * Values.BaseBpm * -1000);
 
         public static float FloorPositionToZ(double fp, int timingGroup) =>
             FloorPositionToZ(fp, Services.Chart.GetTimingGroup(timingGroup).GroupProperties);
 
+        public static float FloorPositionToZ(double fp, TimingGroup timingGroup) =>
+            FloorPositionToZ(fp, timingGroup.GroupProperties);
+
         public static float FloorPositionToZ(double fp, GroupProperties groupProperties) => FloorPositionToZ(fp,
-            groupProperties.DropRate > 0 ? groupProperties.DropRate : Settings.DropRate.Value);
+            float.IsNaN(groupProperties.DropRateSC) ? Settings.DropRate.Value : groupProperties.DropRateSC);
 
         public static float FloorPositionToZ(double fp, float dropRate) => (float)(fp / Values.BaseBpm * dropRate / -1000);
 
@@ -216,6 +220,7 @@ namespace ArcCreate.Gameplay
 
         public static float CalculateArcSegmentLength(int duration, float arcResolution)
         {
+            if(arcResolution==0) return duration;
             float length = Values.ArcSegmentLength / arcResolution;
             return duration < 1000 ? length : length * 2;
         }
