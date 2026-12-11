@@ -15,7 +15,9 @@ namespace EmmySharp
 {
     public class EmmySharpBuilder
     {
-        private readonly StringBuilder builder = new StringBuilder();
+        private readonly StringBuilder builder = new StringBuilder("---@meta")
+            .AppendLine()
+            .AppendLine();
 
         /// <summary>
         /// Get an emmy sharp builder which contains type information about the
@@ -182,7 +184,7 @@ namespace EmmySharp
                 {
                     continue;
                 }
-                builder.Append($"---@param {p.Name} ");
+                builder.Append($"---@param {RenameAvoidKeyword(p.Name)} ");
                 AppendTypeName(p.ParameterType, p.EmmyChoice());
                 builder.AppendLine();
             }
