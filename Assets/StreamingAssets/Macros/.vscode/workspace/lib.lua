@@ -343,9 +343,8 @@ Event = {}
 ---@param type ('b' | 's' | 'si' | 'so' | 'sisi' | 'soso' | 'siso' | 'sosi')
 ---@param timingGroup integer
 ---@param sfx string
----@param arcResolutionMultiplier number
 ---@return LuaArc
-function Event.arc(timing, startX, startY, endTiming, endX, endY, isTrace, color, type, timingGroup, sfx, arcResolutionMultiplier) end
+function Event.arc(timing, startX, startY, endTiming, endX, endY, isTrace, color, type, timingGroup, sfx) end
 
 ---Create an arc event data.
 ---@param timing number
@@ -357,13 +356,12 @@ function Event.arc(timing, startX, startY, endTiming, endX, endY, isTrace, color
 ---@param type ('b' | 's' | 'si' | 'so' | 'sisi' | 'soso' | 'siso' | 'sosi')
 ---@param timingGroup integer
 ---@param sfx string
----@param arcResolutionMultiplier number
 ---@return LuaArc
-function Event.arc(timing, startXY, endTiming, endXY, isTrace, color, type, timingGroup, sfx, arcResolutionMultiplier) end
+function Event.arc(timing, startXY, endTiming, endXY, isTrace, color, type, timingGroup, sfx) end
 
 ---Create a tap event data.
 ---@param timing integer
----@param lane number
+---@param lane integer
 ---@param timingGroup integer
 ---@return LuaTap
 function Event.tap(timing, lane, timingGroup) end
@@ -371,7 +369,7 @@ function Event.tap(timing, lane, timingGroup) end
 ---Create a hold event data.
 ---@param timing integer
 ---@param endTiming integer
----@param lane number
+---@param lane integer
 ---@param timingGroup integer
 ---@return LuaHold
 function Event.hold(timing, endTiming, lane, timingGroup) end
@@ -379,16 +377,14 @@ function Event.hold(timing, endTiming, lane, timingGroup) end
 ---Create an arctap event data.
 ---@param timing integer
 ---@param arc LuaArc
----@param width number
 ---@return LuaArcTap
-function Event.arcTap(timing, arc, width) end
+function Event.arcTap(timing, arc) end
 
 ---Create an arctap event data.
 ---@param timing integer
 ---@param arc LuaArc
----@param width number
 ---@return LuaArcTap
-function Event.arctap(timing, arc, width) end
+function Event.arctap(timing, arc) end
 
 ---Create a timing event data.
 ---@param timing integer
@@ -713,6 +709,9 @@ function FolderBuilder__inst.new(id) end
 Context = {}
 
 ---@type number
+Context.dropRate = nil
+
+---@type number
 Context.offset = nil
 
 ---@type number
@@ -806,10 +805,6 @@ Context.screenMiddle = nil
 Context.systemClipboard = nil
 
 ---@class Context
----@param timingGroup integer
----@return number
-function Context.dropRate(timingGroup) end
-
 ---@param timing integer
 ---@param timingGroup integer
 ---@return number
@@ -844,18 +839,7 @@ function Persistent.getString(key, defaultValue) end
 ---@param value string
 function Persistent.setString(key, value) end
 
----Set the string data for a given key, the value can be any primitive lua types.\ne.g,. boolean, number, string and table created with lua.
----@param key string
----@param value any
-function Persistent.set(key, value) end
-
----Get data for a given key, the value will be deserialized and returned.\nError when value can't be deserialized, catch it with pcall or xpcall.
----@param key string
----@param defaultValue any
----@return any
-function Persistent.get(key, defaultValue) end
-
----@deprecated Persistence data no longer saves to json
+---Save all configuration. This is also done automatically on application shutdown.
 function Persistent.save() end
 
 Command = {}
@@ -877,7 +861,6 @@ LuaArc = {}
 ---@field public isTrace boolean
 ---@field public endTiming number
 ---@field public sfx string
----@field public arcResolutionMultiplier number
 ---@field public startX number
 ---@field public startY number
 ---@field public endX number
@@ -909,7 +892,6 @@ LuaArcTap = {}
 
 ---@class LuaArcTap : LuaChartEvent
 ---@field public arc LuaArc
----@field public width number
 ---@field public traceTimingGroup integer
 LuaArcTap__inst = {}
 
@@ -989,7 +971,7 @@ function LuaChartEvent__inst.instanceEquals(ev) end
 LuaHold = {}
 
 ---@class LuaHold : LuaChartEvent
----@field public lane number
+---@field public lane integer
 ---@field public endTiming number
 LuaHold__inst = {}
 
@@ -1009,8 +991,7 @@ function LuaScenecontrol__inst.copy() end
 LuaTap = {}
 
 ---@class LuaTap : LuaChartEvent
----@field public lane number
----@field public isDecimal boolean
+---@field public lane integer
 LuaTap__inst = {}
 
 ---@return LuaChartEvent
@@ -1039,12 +1020,9 @@ LuaTimingGroup = {}
 ---@field public noArcCap boolean
 ---@field public noConnection boolean
 ---@field public fadingHolds boolean
----@field public sloppyJudgement boolean
----@field public earlyJudgement boolean
 ---@field public ignoreMirror boolean
 ---@field public autoplay boolean
 ---@field public arcResolution number
----@field public dropRate number
 ---@field public angleX number
 ---@field public angleY number
 ---@field public judgementSizeX number
