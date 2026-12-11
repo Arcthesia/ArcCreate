@@ -15,7 +15,7 @@ namespace EmmySharp
 {
     public class EmmySharpBuilder
     {
-        private readonly StringBuilder builder = new StringBuilder("---@meta")
+        private readonly StringBuilder builder = new StringBuilder("---@meta _G")
             .AppendLine()
             .AppendLine();
 
