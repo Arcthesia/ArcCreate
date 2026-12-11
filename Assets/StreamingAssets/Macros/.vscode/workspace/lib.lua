@@ -1,4 +1,4 @@
----@meta
+---@meta _G
 
 ---Utility class for converting between types
 Convert = {}
