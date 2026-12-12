@@ -184,8 +184,8 @@ namespace EmmySharp
                 {
                     continue;
                 }
-                builder.Append($"---@param {RenameAvoidKeyword(p.Name)} ");
-                AppendTypeName(p.ParameterType, p.EmmyChoice(), p.IsOptional);
+                builder.Append($"---@param {RenameAvoidKeyword(p.Name)}{p.isOptional ? "?" : ""} ");
+                AppendTypeName(p.ParameterType, p.EmmyChoice());
                 builder.AppendLine();
             }
 
@@ -246,7 +246,7 @@ namespace EmmySharp
         /// <param name="ty">Type to append.</param>
         /// <param name="options">List of options.</param>
         /// <returns>The builder instance.</returns>
-        public EmmySharpBuilder AppendTypeName(Type ty, string[] options = null, bool isOptional = false)
+        public EmmySharpBuilder AppendTypeName(Type ty, string[] options = null)
         {
             if (ty == typeof(short) || ty == typeof(int) || ty == typeof(long)
             || ty == typeof(ushort) || ty == typeof(uint) || ty == typeof(ulong))
@@ -318,8 +318,8 @@ namespace EmmySharp
                         return this;
                     }
 
-                    builder.Append(p.Name + ":");
-                    AppendTypeName(p.ParameterType, p.EmmyChoice(), p.IsOptional);
+                    builder.Append(p.Name + (p.isOptional ? "?" : "") + ":");
+                    AppendTypeName(p.ParameterType, p.EmmyChoice());
 
                     if (i != iparams.Length - 1)
                     {
@@ -341,9 +341,6 @@ namespace EmmySharp
                 builder.Append("any");
             }
 
-            if (isOptional) {
-                builder.Append("?");
-            }
             return this;
         }
 
