@@ -1,3 +1,5 @@
+---@meta _G
+
 ---Utility class for converting between types
 Convert = {}
 
@@ -249,7 +251,7 @@ function EventSelectionConstraint__inst.toTiming(timing) end
 function EventSelectionConstraint__inst.ofTimingGroup(group) end
 
 ---Set a custom filter.
----@param function any
+---@param _function any
 ---@param message string
 ---@return EventSelectionConstraint
 function EventSelectionConstraint__inst.custom(_function, message) end
@@ -312,7 +314,7 @@ function FieldConstraint__inst.greater(value) end
 function FieldConstraint__inst.less(value) end
 
 ---Set a custom filter.
----@param function any
+---@param _function any
 ---@param message string
 ---@return FieldConstraint
 function FieldConstraint__inst.custom(_function, message) end
@@ -655,7 +657,7 @@ function MacroBuilder__inst.withIcon(icon) end
 function MacroBuilder__inst.withParent(parent) end
 
 ---Set the macro definition. The value is a function that will be executed every time the macro is run (example: `funcion() ... end`)
----@param function any
+---@param _function any
 ---@return MacroBuilder
 function MacroBuilder__inst.withDefinition(_function) end
 
@@ -1066,4 +1068,3 @@ function notifyWarn(content) end
 
 ---@param content any
 function notifyError(content) end
-
