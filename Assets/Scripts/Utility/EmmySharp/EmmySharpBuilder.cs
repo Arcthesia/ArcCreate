@@ -184,7 +184,7 @@ namespace EmmySharp
                 {
                     continue;
                 }
-                builder.Append($"---@param {RenameAvoidKeyword(p.Name)}{p.isOptional ? "?" : ""} ");
+                builder.Append($"---@param {RenameAvoidKeyword(p.Name)}{p.IsOptional ? "?" : ""} ");
                 AppendTypeName(p.ParameterType, p.EmmyChoice());
                 builder.AppendLine();
             }
@@ -318,7 +318,7 @@ namespace EmmySharp
                         return this;
                     }
 
-                    builder.Append(p.Name + (p.isOptional ? "?" : "") + ":");
+                    builder.Append(p.Name + (p.IsOptional ? "?" : "") + ":");
                     AppendTypeName(p.ParameterType, p.EmmyChoice());
 
                     if (i != iparams.Length - 1)
