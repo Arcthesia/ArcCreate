@@ -13,43 +13,43 @@ Format:
   # 剖析譜面檔案時發生的錯誤
   Exception:
     File: |-
-      讀取譜面檔案:{File} 時發生了錯誤。
+      讀取譜面檔案 {File} 時發生錯誤：
       {Error}
     SingleErrorFormat: |-
-      錯誤位於第{LineNumber}行的{EventType}事件
-      語句內容：“{Content}”.
+      錯誤位於第 {LineNumber} 行
+      解析的事件類型：{EventType}
+      語句內容：「{Content}」
       {Reason}
     SingleErrorShortFormat: |-
-      {EventType}事件
-      錯誤原因：
+      解析 {EventType} 事件時發生錯誤：
       {Reason}
     UnknownException: |-
       發生未知錯誤
       異常：{Exception}
-      追蹤堆疊：
+      堆疊追蹤：
       {StackTrace}
     InvalidHeader: |-
-      無效的header line。
+      無效的譜面檔頭設定。
     ArcColorNegative: |-
-      音弧顏色的id不可以是負數。
+      音弧顏色的 ID 不可為負數。
     AudioOffsetInvalid: |-
       無效的音樂偏移。
     TimingPointDensityFactorInvalid: |-
-      無效的判定密度定義。
+      無效的判定密度係數。
     BaseTimingInvalid: |-
-      無效的基準時間點定義，請確認您的譜面檔案是否有起始於0毫秒的時間點事件。
+      無效的基準時間點定義。請確認譜面以 0 毫秒處的時間點事件開頭。
     IncludeReferencedMultipleTimes: |-
-      譜面檔案已經被引入了卻又被參照了一次。
+      此譜面檔案已引入，無法重複參照。
     IncludeAReferencedFragment: |-
-      譜面已經被參照了一部分卻又引入了一次。
+      此譜面檔案已作為片段參照，無法再次引入。
     TimingGroupPairInvalid: |-
-      時間點群組記號不成對。請確認您的時間點群組的定義是否有正確地使用 "};" 結束。
+      時間點群組的括號不成對。請確認群組定義以「};」結尾。
     DivisorNegative: |-
-      時間事件的小節欄位不可為負值。
+      時間點事件的每小節拍數不可為負值。
     DurationNegative: |-
-      此種事件的持續時間不能為0。
+      此類事件的持續時間不可為負值。
     DurationZero: |-
-      此種事件的持續時間不能小於0。
+      此類事件的持續時間不可為 0。
     ArcTapOutOfRange: |-
       天鍵在音弧/黑線的時間範圍外。
     TimingGroupPropertiesInvalid: |-
@@ -63,20 +63,20 @@ Format:
     HoldTooShort:
       長按音符長度小於17毫秒
     TapJudgementOverlap:
-      單擊音符和其他音符重疊
+      地鍵的判定範圍與其他音符重疊
 
 Compose:
   # 編輯器中的報錯
   Exception:
     FileDoesNotExist: |-
-      嘗試讀取位於 {Path} 的檔案，然而其不存在，該檔案可能被刪除了。
+      找不到位於 {Path} 的檔案，該檔案可能已被刪除。
     LoadImage: |-
       在載入位於 {Path} 的圖片時發生錯誤。
       {Error}
     LoadProject: |-
-      在載入位於 {Path} 的專案檔發生錯誤。
+      載入位於 {Path} 的專案檔時發生錯誤。
       專案檔在此之前可能儲存失敗。
-      您可以嘗試手動更改，或是刪除檔案並建立新檔。
+      您可以嘗試手動修改檔案，或是刪除檔案並建立新專案。
       {Error}
     ChartFileAlreadyExists: |-
       譜面檔案已引入專案。
@@ -87,69 +87,68 @@ Compose:
     InvalidGroupProperties: |-
       無效的時間點群組屬性 {Message}
     InstructionLimit: |-
-      Lua 腳本的執行被終止: 已經到達指令執行的數量上限: {0}。
+      已達指令數量上限 {0}，Lua 腳本已停止執行。
     InvalidBaseBPM: |-
       無效的基準BPM值: {0}。
     CreateSkyNoteNoValidArc: |-
-      無法在此新增天鍵。天鍵必須放在音弧/黑線上。
+      無法在此新增天鍵。天鍵必須放在黑線上。
     Navigation:
       ParseKeybind: |-
         在解析快捷鍵時發生錯誤，快捷鍵: "{0}"。
       ParseWhitespace: |-
-        無效的快捷鍵: 擊鍵不可為空白鍵。
+        無效的快捷鍵：按鍵不可為空白字元。
       InvalidKeystroke: |-
-        無效的擊鍵: "{0}" 該擊鍵不符合格式。
+        無效的按鍵組合：「{0}」不符合格式。
       InvalidKey: |-
         無效的按鍵: 字串 "{0}" 和任何鍵不符。
       InvalidModifier: |-
         無效的修飾鍵: 字串 "{0}" 和任何修飾鍵不符。
+      DuplicateModifier: |-
+        無效的快捷鍵：修飾鍵「{0}」重複。
       InvalidActionPath: |-
         無效的動作指令路徑: 字串 "{0}" 和任何動作指令不符。
     Scenecontrol: |-
-      在執行 Scenecontrol 時發生錯誤，錯誤型態: {Type}: {Message}
+      執行 {Type} 類型的場景控制事件時發生錯誤：{Message}
       {StackTrace}
     LuaScript: |-
-      在執行 lua 腳本時發生錯誤，路徑: {Path}: {Message}
+      執行 Lua 腳本 {Path} 時發生錯誤：{Message}
       {StackTrace}
     Render:
       FFmpeg:
         NotFound: |-
           找不到FFmpeg的執行檔。
-          請確認設定的檔案路徑: {0} 是正確的。
+          請確認設定的檔案路徑 {0} 是否正確。
         Start: |-
-          在啟動FFmpeg時發生錯誤。
-          路徑: {Path}: 
-          錯誤訊息: {Message}
+          啟動位於 {Path} 的 FFmpeg 時發生錯誤：{Message}
           {StackTrace}
         Write: |-
-          在FFmpeg的寫入程序發生錯誤。
-          錯誤訊息: {Message}
+          將資料寫入 FFmpeg 時發生錯誤：{Message}
           {StackTrace}
       Audio:
         IncompatibleSfx: |-
-          此音檔: {Sfx} 無法用於錄製。
-          預期聲道數量: {ExpectedChannels} 及預期頻率: {ExpectedFrequency}， 但本聲道數量為 {Channels} 及頻率 {Frequency}。
+          音檔 {Sfx} 無法用於錄製。
+          預期聲道數為 {ExpectedChannels}，取樣頻率為 {ExpectedFrequency}，但此音檔的聲道數為 {Channels}，取樣頻率為 {Frequency}。
 
   #通知消息
   Notify:
     FreeCameraEditHelp: |-
-      開始移動相機 (將游標放在此訊息以獲得更多資訊)
+      已啟動自由相機 (將游標移至此訊息上以取得更多資訊)
 
       WASD: 向 前/左/後/右 移動
       Space: 向上移動
       Shift: 向下移動
       IJKL: 向 上/左/下/右 旋轉
-      U: 向左翻轉
-      O: 向右翻轉
+      U: 向左傾斜
+      O: 向右傾斜
       Esc: 取消
       Enter: 確認
     EmmyLuaGenerated:
       Scenecontrol: |-
-       在專案資料夾，用以設定 Scenecontrol 的 EmmyLua 腳本範本。
-       使用VSCode並安裝"tangzx.emmylua"的擴充套件以得到自動完成的功能。
+       已在目前的專案資料夾中產生場景控制的 EmmyLua 範本
+       在 VS Code 中安裝 tangzx.emmylua 擴充套件即可使用自動完成功能
       Macros: |-
-       在專案資料夾，用以設定巨集的 EmmyLua 腳本範本。
-       使用VSCode並安裝"tangzx.emmylua"的擴充套件以得到自動完成的功能。
+       已在巨集資料夾中產生巨集的 EmmyLua 範本
+       在 VS Code 中安裝 tangzx.emmylua 擴充套件即可使用自動完成功能
     Actions:
       CannotMirror: 無法鏡像所選的音符。
       NoDragRange: 無法拖曳所選音符的時間，請嘗試個別拖曳音符。
@@ -173,13 +172,13 @@ Compose:
       EditValue: 編輯選取音符的值
       EditArc: 編輯音弧的值
       CreateNote:
-        Tap: 新增點擊音符
+        Tap: 新增地鍵
         Hold: 新增長按音符
         Arc: 新增音弧
         ArcTap: 新增天鍵
         Trace: 新增黑線
       DeleteNotes: 刪除音符
-      Cut: 剪切音符
+      Cut: 剪下音符
       Paste: 貼上音符
       Mirror:
         Vertical: 垂直鏡像音符
@@ -189,28 +188,28 @@ Compose:
         Position: 拖曳音符位置
     Clipboard:
       Copy: 已複製 {0} 個音符
-      Cut: 已剪切 {0} 個音符
-      NamedCopy: 已複製 {0} 個音符到名為 "{1}" 剪貼簿
-      NamedCut: 已剪切 {0} 個音符到名為 "{1}" 剪貼簿
+      Cut: 已剪下 {0} 個音符
+      NamedCopy: 已將 {0} 個音符複製到剪貼簿「{1}」
+      NamedCut: 已將 {0} 個音符剪下並存入剪貼簿「{1}」
     GroupTable:
-      AddGroup: 已新增時間群組 {Number}
-      EditGroup: 已編輯時間群組 {Number}
-      RemoveGroup: 已刪除時間群組 {Number}
+      AddGroup: 已新增時間點群組 {Number}
+      EditGroup: 已編輯時間點群組 {Number}
+      RemoveGroup: 已刪除時間點群組 {Number}
     Project:
       NewProject: |-
-        已創建新專案
+        已建立新專案
         路徑: {Path}
       OpenProject: |-
-        已開啟新專案
+        已開啟專案
         路徑: {Path}
       SaveProject: |-
-        已儲存新專案
+        已儲存專案
         路徑: {Path}
       OpenChart: 已開啟譜面檔案，路徑：{Path}
       CreateChart: 已新增譜面檔案，路徑：{Path}
-      RemoveChart: 已從專案刪除譜面檔案，路徑：{Path}
+      RemoveChart: 已從專案移除譜面檔案，路徑：{Path}
     Inspector:
-      InvalidParamameter: 無效的參數
+      InvalidParameter: 無效的參數
     Measurer:
       CopyTiming: 已複製游標的時間
       CopyPosition: 已複製音弧的位置
@@ -223,29 +222,31 @@ Compose:
       Package:
         Complete: 匯出譜面封裝檔至 {0}
     Macros:
-      Cancelled: 還原巨集
+      Cancelled: 已取消巨集
       Select:
         Timing: 選擇時間
         Position: 選擇位置
-        Lane: 選擇軌數
-      NotFound: 巨集 "{macroId}" 不存在
+        Lane: 選擇軌道
+      NotFound: 巨集 "{0}" 不存在
     Mirror:
       CannotMirror: 沒有音符可以被鏡像
+    Creation:
+      Overlap: 無效的音符位置：所選位置與其他音符重疊。
   # 對話框
   Dialog:
     RemoveGroup:
-      Title: 刪除時間群組
+      Title: 刪除時間點群組
       Content: |-
-        請問是否刪除此時間群組及其所有內容 ? (不可還原)
+        確定要刪除此時間點群組及其所有內容嗎？(無法復原)
       Yes: 刪除
       No: 取消
     RemoveChart:
-      Title: 刪除譜面檔案
+      Title: 移除譜面檔案
       Content: |-
-        請問是否從專案刪除此譜面檔案?
+        確定要從專案移除此譜面檔案嗎？
 
-        此譜面檔案"將不會"被刪除並且可被重新加入檔案，但是關於此譜面檔案的譜面資訊檔(Metadata)將會遺失。
-      Yes: 刪除
+        檔案本身不會被刪除，日後仍可重新加入專案，但相關的譜面資訊將會遺失。
+      Yes: 移除
       No: 取消
     UnsavedChanges:
       Title: 未儲存的變更
@@ -258,7 +259,7 @@ Compose:
       Title: 載入譜面錯誤
       Content: |-
         在載入譜面檔案的時候發生錯誤。路徑: {ChartPath}
-        請在其他文字編輯器修正此問題，或是關閉此對話視窗並使用 "<>{TabName}" 的控制項
+        請使用其他文字編輯器修正問題，或關閉此對話框並使用「<> {TabName}」面板。
 
         錯誤資訊:
         {Content}
@@ -266,11 +267,11 @@ Compose:
     Macros:
       Title: 巨集
     GroupPicker:
-      SelectEditingGroup: "將當前時間群組更改為:"
+      SelectEditingGroup: "將目前的時間點群組切換為："
       AssignNotesToGroup: "將選擇的音符分配給:"
     CameraViews:
       Default: 遊戲視角
-      Stationary: 正常視角
+      Stationary: 固定視角
       ZoomedOut: 縮小視角
       BirdsEye1: 俯視視角 1
       BirdsEye2: 俯視視角 2
@@ -278,7 +279,7 @@ Compose:
       Name: 面板佈局
       Default: 預設佈局
       Compact: 緊湊佈局
-      SaveLayout: 保存當前佈局
+      SaveLayout: 儲存目前佈局
       LayoutName: 佈局名稱
       DuplicateError: 已存在相同名稱的佈局
   Navigation:
@@ -288,11 +289,11 @@ Compose:
       Camera:
         Name: 相機
         FreeCamera:
-          Name: 移動相機
+          Name: 啟動自由相機
           Confirm: 確定
           Cancel: 取消
-          Faster: 移速增添
-          Slower: 移速降低
+          Faster: 加快移動速度
+          Slower: 減慢移動速度
           MoveForward: 向前移動
           MoveLeft: 向左移動
           MoveRight: 向右移動
@@ -303,8 +304,8 @@ Compose:
           LookDown: 向下旋轉
           LookLeft: 向左旋轉
           LookRight: 向右旋轉
-          RollLeft: 向左翻轉
-          RollRight: 向右翻轉
+          RollLeft: 向左傾斜
+          RollRight: 向右傾斜
       Grid:
         Name: 網格
         Toggle: 切換網格
@@ -345,7 +346,7 @@ Compose:
         Single: 選取音符
         Add: 拖曳選取
         Remove: 拖曳取消選取
-        Toggle: 選取
+        Toggle: 切換選取狀態
         RangeSelect:
           Name: 範圍選取
           Confirm: 確定
@@ -363,7 +364,7 @@ Compose:
       Clipboard:
         Name: 剪貼簿
         Copy: 複製
-        Cut: 剪切
+        Cut: 剪下
         Paste:
           Name: 貼上
           Confirm: 確認貼上
@@ -376,21 +377,21 @@ Compose:
           Mirror: 鏡像
         Clear: 清除剪貼簿
       NoteCreation:
-        Name: 創建音符
+        Name: 新增音符
         Start:
           Name: 新增音符
           Confirm: 確認
           Cancel: 取消
           ToggleFreeSky: 切換至自由天鍵放置模式
       NotePallete:
-        Name: 音弧/黑線顏色選取
+        Name: 音符選擇
         Arc:
           Name: 音弧
           Blue: 藍
           Red: 紅
           Green: 綠
         ArcAlt:
-          Name: 黑線
+          Name: 音弧／黑線 (備選)
           Blue: 藍
           Red: 紅
           Green: 綠
@@ -404,7 +405,7 @@ Compose:
       Mirror:
         Name: 鏡像
         Horizontal: 水平鏡像
-        HorizontalNoColorSwitch: 水平鏡像 (忽略顏色)
+        HorizontalNoColorSwitch: 水平鏡像 (保留原色)
         Vertical: 垂直鏡像
       Dragging:
         Name: 拖曳
@@ -412,6 +413,7 @@ Compose:
           Name: 拖曳時間
           Confirm: 確定
           Cancel: 取消
+          CycleSkyNoteMode: 切換天鍵放置模式
         Position:
           Name: 拖曳位置
           Confirm: 確定
@@ -422,11 +424,11 @@ Compose:
         Start:
           Cancel: 取消錄製影片
       Playback:
-        Name: 時間
+        Name: 時間軸
         TogglePlay: 播放/暫停
         PlayReturn:
           Name: 播放
-          Return: 播放/返回
+          Return: 暫停並返回
           Pause: 暫停
         IncreaseSpeed: 加快播放速度
         DecreaseSpeed: 減緩播放速度
@@ -434,16 +436,16 @@ Compose:
   Grid:
     # 翻譯時煩請只編輯註釋行（開頭為“--”的行）
     DefaultScript: |-
-      -- THIS IS A LUA SCRIPT. See full documentation at: https://github.com/Arcthesia/ArcCreate/wiki/Grid-settings
-      -- CONFIGURATION
-      -- Choose one of the following template: 4k, 6k, oob4k, oob6k
+      -- 這是 Lua 腳本。完整說明請參閱：https://github.com/Arcthesia/ArcCreate/wiki/Grid-settings
+      -- 設定
+      -- 請選擇下列範本之一：4k、6k、oob4k、oob6k
       local useTemplate = "4k"
       local spacing = {
           x = 0.125,
           y = 0.25,
       }
 
-      -- Change grid color here
+      -- 在此變更網格顏色
       local color = {
           ftr = {
               area = rgba(0, 200, 0, 48),
@@ -461,7 +463,7 @@ Compose:
           panel = rgba(255, 255, 255, 16),
       }
 
-      -- INTERNAL
+      -- 內部實作
       local templates = {}
       templates["4k"] = {
           left = -0.5,
@@ -619,7 +621,7 @@ Compose:
       Toolbox: 工具箱
       RawEditor: 文字輸入
       Gameplay: 遊戲畫面
-      Timeline: 音樂檢視
+      Timeline: 時間軸
       Project: 專案
       Events: 事件
       Remote: 遠端測試
@@ -633,12 +635,12 @@ Compose:
         Save: 儲存
         InputMode: 輸入模式
         InputModeOptions:
-          auto: Auto
-          autocontroller: Auto (Controller)
-          touch: Touch
-          controller: Controller
-          mouse: Mouse
-          idle: Idle
+          auto: 自動遊玩
+          autocontroller: 自動遊玩 (控制器)
+          touch: 觸控
+          controller: 控制器
+          mouse: 滑鼠
+          idle: 閒置
         FullScreen: 全螢幕
         ToggleFullScreenHint: 按F11以切換全螢幕模式
         Chart: 譜面
@@ -650,7 +652,7 @@ Compose:
         ProjectFile: 專案檔案
         ChartFile: 譜面檔案
         Information: 譜面資訊
-        Gameplay: 遊戲遊玩
+        Gameplay: 遊玩設定
         Title: 音樂名稱
         Composer: 曲師
         Illustrator: 繪師
@@ -672,12 +674,12 @@ Compose:
         Background: 背景
         Video: 影片
         Skin: 造型
-        Side: 光/對立/消色 側
+        Side: 曲目屬性
         Note: 音符
         Particle: 打擊特效
         Accent: 主題色
         Track: 軌道樣式
-        SingleLine: 雙側特效
+        SingleLine: 兩側裝飾線
         Colors: 顏色
         TraceBody: 黑線顏色
         Shadow: 影子顏色
@@ -685,26 +687,27 @@ Compose:
         Blue: 藍
         Red: 紅
         Green: 綠
+        Custom: 自訂
         AddArcColor: 新增音弧顏色
         NoProjectLoaded: |-
-          沒有專案被讀取，
-          請新增或開啟新的專案。
+          尚未載入專案
+          請新增或開啟專案
         RawEditorFileTooLarge: |-
-          檔案大於1000kb，文字輸入編輯已停用
+          檔案超過 1000 KB，已停用文字編輯器
         Shutter: 載入介面
         ShowShutter: 顯示載入介面
         HideShutter: 隱藏載入介面
         PreviewSegment: 預覽音樂區段
-        CustomChartPath: 使用自定義名稱（進階）
+        CustomChartPath: 使用自訂檔名（進階）
       Options:
         Inherit: 繼承
-        Light: Light
-        Conflict: Conflict
-        Colorless: Colorless
-        MiraiLight: Mirai Light
-        MiraiConflict: Mirai Conflict
+        Light: 光芒側
+        Conflict: 紛爭側
+        Colorless: 消色側
+        MiraiLight: Mirai 光芒側
+        MiraiConflict: Mirai 紛爭側
         Dynamix: Dynamix
-        Black: Black
+        Black: 黑色
         Nijuusei: Nijuusei
         Rei: Rei
         DarkVs: DarkVs
@@ -712,7 +715,7 @@ Compose:
         Finale: Finale
         Pentiment: Pentiment
         Arcana: Arcana
-        None: None
+        None: 無
         Neo: Neo
         Past: Past
         Present: Present
@@ -741,11 +744,11 @@ Compose:
         AutoReload: 自動重新載入
         GenerateEmmyLua: 產生 EmmyLua
         Reload: 重新載入
-        FreeCamera: 移動相機
+        FreeCamera: 自由相機
       Mode:
-        Timing: 時間
+        Timing: 時間點
         Camera: 相機
-        Scenecontrol: 特殊
+        Scenecontrol: 場景控制
     # 匯出面板
     Export:
       Render:
@@ -754,35 +757,40 @@ Compose:
           錄製並匯出譜面影片檔案，
           需要安裝FFmpeg。
         ConfigureFFmpeg: 設定FFmpeg執行檔的路徑
+        Presets:
+          Name: 預設組合
+          Reset: 重設
+          FourK: 4K
+          FullHD: Full HD
+          Compact: 小檔案
         Settings:
           Name: 設定
           From: 開始
           To: 結束
-          Quality: 品質
           CRF:
             Name: CRF
-            Loseless: "{0} (最低失真品質)"
-            VeryLow: "{0} (極低失真品質)"
+            Lossless: "{0} (無失真)"
+            VeryLow: "{0} (近乎無失真)"
             Low: "{0} (高品質)"
             Medium: "{0} (普通品質)"
             Default: "{0} (預設品質)"
-            High: "{0} {低品質}"
+            High: "{0} (低品質)"
           FPS: FPS
-          Size: 大小
+          Size: 解析度
           ShowShutter: 顯示載入介面
         Start: 開始錄製
         Cancel: 取消錄製
         Status: |-
-          錄製譜面影片， 這會花一點時間。
+          正在錄製譜面影片，請稍候。
           經過時間: {0}
           剩餘時間: {1}
       Package:
         Name: 匯出封裝檔
         Description: |-
-          匯出 .arcpkg 的封裝檔，
-          以和其他玩家分享您的譜面。
+          匯出 .arcpkg 封裝檔，與其他玩家分享譜面。
         Publisher: 發布人
         Package: 封裝檔
+        SaveTo: 儲存至
         Version: 版本
         BlankField: 請輸入發布人和封裝檔的名稱
         Identifier: "您的封裝檔辨識碼為: {0}"
@@ -794,23 +802,24 @@ Compose:
           Name: 語言設定
           Language: 語言
           Reload: 重新載入語言資料
-          CheckMissing: 確認遺失的語言資料
+          CheckMissing: 檢查缺漏的翻譯
         Gameplay:
           Name: 遊玩設定
           Speed: 下落速度
           AspectRatio: 螢幕比例設定
           Indicator: FC/AP 顯示
           MaxIndicator: 理論值顯示
-          Colorblind: 使用另一種顏色的音弧
+          Colorblind: 使用色盲模式的音弧配色
+          ClassicArcParticle: 經典音弧粒子特效
           ScoreDisplay: 分數顯示樣式
         Judgement:
           Name: 判定組態
-          NotUsedInAutoOrIdle: "在使用Auto或Idle輸入模式時，以下這些選項將不起作用："
-          EarlyLatePosition: Early/Late顯示位置
-          ShowMsDifference: 顯示與Perfect (Max)的ms差距
+          NotUsedInAutoOrIdle: "在自動遊玩或閒置模式下，以下選項不會生效："
+          EarlyLatePosition: 過早/過晚提示位置
+          ShowMsDifference: 顯示判定時間差 (毫秒)
           ShowJudgement: "判定顯示設定："
           ShowMax: Perfect (Max)
-          ShowPerfect: Perfect (Early/Late)
+          ShowPerfect: Perfect (過早/過晚)
           ShowGood: Good
           ShowMiss: Miss
         Grid:
@@ -826,8 +835,8 @@ Compose:
           Name: 聲音設定
           Music: 音樂音量
           Effect: 打擊音效音量
-          GlobalOffset: 全局時間偏移
-          SyncToDSPTime: 同步至DSP timing
+          GlobalOffset: 全域時間偏移
+          SyncToDSPTime: 同步至 DSP 時間
         Display:
           Name: 顯示設定
           Vsync: 垂直同步
@@ -836,20 +845,23 @@ Compose:
         Input:
           Name: 輸入設定
           ReloadKeybinds: 重新載入快捷鍵
-          AllowCreatingNotesBackward: 允許反向創建音符
+          UseNativeFileBrowser: 使用系統檔案選擇器
+          AllowCreatingNotesBackward: 允許反向新增音符
+          BlockCreatingOverlappedNotes: 禁止新增重疊音符
           EnableEditingArctapWidth: 允許編輯天鍵的寬度
           ShowKeybindHint: 顯示快捷鍵提示
+          SnapFloorNoteWithGrid: 地面音符對齊網格
         Files:
           Name: 檔案設定
           Backup: 在儲存時新增備份
           BackupCount: 備份數量
-          Autosave: 開啟自動備份
-          AutosaveInterval: 自動備份時間間隔 (秒)
+          Autosave: 啟用自動儲存
+          AutosaveInterval: 自動儲存間隔 (秒)
         ScrollSensitivity:
           Name: 捲動靈敏度
           Vertical: 垂直
           Horizontal: 水平
-          Timeline: 時間
+          Timeline: 時間軸
         TrackScrolling:
           Name: 捲動軌道
           Threshold: 門檻值
@@ -860,7 +872,7 @@ Compose:
         Name: 新增音符
         Arc: 音弧
         Trace: 黑線
-        Tap: 點擊
+        Tap: 地鍵
         Hold: 長按
         Arctap: 天鍵
         Easing: 緩動函數
@@ -872,16 +884,16 @@ Compose:
         RangeSelect: 範圍選取
       Macros:
         Name: 巨集
-        GenerateEmmy: 生成EmmyLua
+        GenerateEmmy: 產生 EmmyLua
         Reload: 重新載入巨集腳本
-        OpenExplorer: 打開巨集資料夾
+        OpenExplorer: 開啟巨集資料夾
     # 檢視窗
     Inspector:
       Name: 音符資訊
       Timing: 時間
       StartTiming: <size=11>起始時間</size>
       EndTiming: <size=11>結束時間</size>
-      Lane: 軌數
+      Lane: 軌道
       StartPos: <size=11>起始位置</size>
       EndPos: <size=11>結束位置</size>
       Sfx: 音效
@@ -895,9 +907,9 @@ Compose:
         SelectArctap: 選取天鍵
     Startup:
       Discord: 加入Discord伺服器
-      Kofi: 請我們喝杯咖啡
+      Kofi: 在 Ko-fi 上支持我們
       Version: "當前版本: {0}"
-      Recent: 最近打開
+      Recent: 最近開啟
 
 Remote:
   Exception:
@@ -906,11 +918,11 @@ Remote:
     Listening: |-
       正在監聽廣播...
       <size=20>
-      請在您的電腦的ArcCreate客戶端，開啟"遠端測試"的控制項，並且點擊"開啟廣播"以開始測試。</size>
+      請在電腦版 ArcCreate 開啟「遠端測試」分頁，點選「開啟廣播」以開始測試。</size>
     ManualIP: |-
       等待電腦客戶端的連線。
       <size=20>
-      請在您的電腦的ArcCreate客戶端，開啟"遠端測試"的控制項並且輸入IP位址: {0}</size>
+      請在電腦版 ArcCreate 開啟「遠端測試」分頁，輸入 IP 位址：{0}。</size>
     Found: |-
       接收到下列裝置的廣播。
       請選取一個裝置以繼續。
@@ -920,23 +932,21 @@ Remote:
     Receiving: 接收資料 ({0})
   Description:
     Idle: |-
-      當前沒有測試客戶端被連接。
-      請開啟廣播以搜尋客戶端，確認這個裝置和測試遊玩的客戶端在同一個區域網路。
-      並且測試的客戶端必需接收到傳入的廣播。
+      尚未連上測試客戶端。
+      請開啟廣播以搜尋測試客戶端。請確認兩台裝置位於同一個區域網路，且測試客戶端正在監聽廣播。
     Broadcasting: |-
       廣播代碼: {0}
-      請在測試遊玩的客戶端選取擁有此代碼的選項以開啟連線。
+      請在測試客戶端選取與此代碼相符的選項以建立連線。
     Connected: |-
-      已連接至測試客戶端。
-      客戶端IP: {0}:{1}
+      已連上測試客戶端 {0}:{1}
   Actions:
     Broadcast: 開啟廣播
     AbortBroadcast: 停止廣播
     BroadcastAgain: 重新廣播
     StopSession: 停止連線
     StartNewSession: 開啟新的連線
-    ManualIP: 手動設置連線
-    ReturnToSelect: 返回至歌曲選擇
+    ManualIP: 手動設定連線
+    ReturnToSelect: 返回選曲畫面
   Control:
     Name: 控制
     Sync:
@@ -950,15 +960,15 @@ Remote:
     Settings:
       Name: 設定
       Offset: 裝置音樂偏移
-      Speed: 裝置下落速度
+      Speed: 裝置端音符下落速度
       MusicVolume: 音樂音量
       EffectVolume: 打擊音效音量
-    StartTiming: 以當前時間點播放
-    EndTiming: 播放至
+    StartTiming: 開始播放時間
+    EndTiming: 結束播放時間
     Loop: 循環播放
-    ShowLog: 顯示log
+    ShowLog: 顯示紀錄
     ShowDebug: 顯示除錯訊息
-    ManualIP: 手動輸入網路IP
+    ManualIP: 手動輸入 IP 位址
   Window:
     Name: 遠端測試
     SyncChart: 同步譜面
@@ -967,30 +977,30 @@ Remote:
 Gameplay:
   Exception:
     LoadAudio: |-
-      在載入音樂時發生了錯誤， 路徑: {Path}
+      載入音樂檔案 {Path} 時發生錯誤。
       {Error}
     Chart: |-
-      在載入譜面檔案時發生了錯誤， 路徑: {Path}
+      載入譜面檔案 {Path} 時發生錯誤。
       {Error}
     Skin: |-
-      在載入圖片時發生了錯誤， 路徑: {Path}
+      載入圖片 {Path} 時發生錯誤。
       {Error}
     Scenecontrol: |-
-      在載入scenecontol(json)時發生了錯誤， 路徑: {Path}
+      載入場景控制 JSON 檔案 {Path} 時發生錯誤。
       {Error}
     ScenecontrolSprite: |-
-      在載入scenecontrol所需的圖片時發生了錯誤， 路徑: {Path}
+      載入場景控制所需的圖片 {Path} 時發生錯誤。
       {Error}
     Load: |-
-      在載入的時候發生未知的錯誤: {Identifier}， {ChartPath}
+      載入譜面 {Identifier}，{ChartPath} 時發生未知錯誤。
       錯誤訊息: {Message}
-      堆疊追蹤 (Stack Trace):
+      堆疊追蹤：
       {StackTrace}
   HUD:
-    Play: 遊玩
+    Play: 繼續
     Retry: 重試
     Return: 退出
-    AudioDeviceChange: 偵測到音訊設備更動，ArcCreate將強制返回選單
+    AudioDeviceChange: 偵測到音訊裝置變更，ArcCreate 將強制返回選曲畫面。
     Confirm: 確定
   Practice:
     PlaybackSpeed: 播放速度
@@ -1002,18 +1012,18 @@ Gameplay:
   Selection:
     SelectStatus:
       Singular: |-
-        {0} 譜面已選取
+        已選取 {0} 項譜面資料
       Plural: |-
-        {0} 譜面已選取
+        已選取 {0} 項譜面資料
     DeleteConfirmation: |-
-      請問您是否要刪除以下的譜面?
+      確定要刪除以下譜面資料嗎？
       您的分數將不會被刪除。
     PackDeleteConfirmation: |-
-      您正在删除譜面封裝檔：
+      您正在刪除曲包：
       <color=#FFFFFFB4>{0}</color>
-      您是否也想要删除掉屬於這個譜面封裝檔的所有譜面，或者是保留譜面只删除這個譜面封裝檔？
+      要一併刪除此曲包中的所有譜面，還是保留譜面，只刪除曲包？
     CannotDeleteDefault: |-
-      預設的譜面無法被刪除。
+      無法刪除預設的譜面資料。
     EnablePractice: |-
       下一次遊玩時啟用練習模式
     SelectRating: 為這張譜面評分
@@ -1045,6 +1055,10 @@ Gameplay:
       rating: 評分
       score: 分數
       title: 曲名
+    SortPack:
+      name: 名稱
+      publisher: 發布人
+      addeddate: 新增日期
     Group:
       none: 無
       difficulty: 難度
@@ -1061,34 +1075,37 @@ Gameplay:
         Auto: 自動遊玩
         Practice: 練習模式
       Modifier:
-        Name: 鏡像模式
+        Name: 遊玩選項
         Mirror: 鏡像
     Settings:
       Name: 設定
       Language: 語言設定
       Gameplay:
         Name: 遊玩設定
-        Speed: 速度
+        Speed: 下落速度
         SpeedDetail: |-
           調整音符下落至判定區域的速度。
-        EarlyLatePerfectDisplay: Early/Late Perfect 顯示
+        EarlyLatePerfectDisplay: 顯示 Perfect (過早/過晚)
         EarlyLatePerfectDisplayDetail: |-
-          是否顯示 Early/Late Perfect 的判定。
+          是否顯示過早或過晚的 Perfect 判定。
         EnablePractice: 啟用練習模式
-        ShowMsDifference: 顯示各個判定的ms差距
-        ShowMsDifferenceDetail: 顯示各個判定精確的ms差距，而不是 Early/Late
+        ShowMsDifference: 顯示判定時間差 (毫秒)
+        ShowMsDifferenceDetail: 以毫秒顯示精確的判定時間差，取代 EARLY / LATE 提示
         HidePause: 隱藏暫停按鈕
-        PauseMode: 暫停模式
+        PauseMode: 暫停按鈕操作方式
       Audio:
         Name: 音效設定
-        Offset: 偏移
+        Offset: 偏移量
         OffsetDetail: |-
-          調整音樂的偏移是否與遊玩時同步。
-          如果LATE過多增加數值，如果EARLY過多則減少數值。
-        Calibrate: 譜面校正
+          調整音樂與判定的時間差。
+          若常出現 LATE，請調高數值；若常出現 EARLY，請調低數值。
+        Calibrate:
+          Button: 校正
+          Title: 校正偏移量
+          SubTitle: 跟著節奏點擊，調整偏移量
         MusicAudio: 音樂音量
         MusicAudioDetail: |-
-          調整游戲内音樂音量大小。
+          調整遊戲內的音樂音量。
         EffectAudio: 打擊音效音量
         EffectAudioDetail: |-
           調整遊戲內打擊音效的音量。
@@ -1096,33 +1113,35 @@ Gameplay:
         Name: 視覺設定
         Colorblind: 色盲模式
         ColorblindDetail: 使用另一種顏色的音弧
+        ClassicArcParticle: 經典音弧粒子特效
+        ClassicArcParticleDetail: 粒子特效不隨音弧顏色改變
         FrPmDisplay: 顯示FC/AP
         FrPmDisplayDetail: 調整FC/AP顯示的位置
         MaxDisplay: 理論值顯示
         MaxDisplayDetail: 切換理論值顯示
-        EarlyLateDisplay: 顯示 Early/Late
-        EarlyLateDisplayDetail: 調整 Early/Late 位置
+        EarlyLateDisplay: 過早/過晚提示位置
+        EarlyLateDisplayDetail: 調整過早/過晚提示的位置
         ScoreDisplay: 分數顯示樣式
         LimitFramerate: 限制幀率
         LimitFramerateDetail: 限制幀率至60FPS以減少電池消耗，可能會增加延遲
-        DisableAdvancedGraphics: 圖像品質
-        DisableAdvancedGraphicsDetails: 使用較低的圖像品質以確保設備運行穩定
+        DisableAdvancedGraphics: 停用進階圖形效果
+        DisableAdvancedGraphicsDetails: 停用後製效果和影片背景，以提升效能
       Judgement:
         Name: 判定顯示
         ShowMax: 顯示 Perfect (Max) 判定
-        ShowPerfect: 顯示 Perfect (Early/Late) 判定
+        ShowPerfect: 顯示 Perfect (過早/過晚) 判定
         ShowGood: 顯示 Good 判定
         ShowMiss: 顯示 Miss 判定
       Interface:
-        Name: 界面
-        ForceTheme: UI主題
-        ForceThemeDetail: UI主題界面將始終按照當前所選的主題顯示，而與當前選擇的譜面無關
-        SwitchResumeAndRetry: 切換返回和重試的位置
-        SwitchResumeAndRetryDetail: 在【暫停】界面中互換【返回】和【重試】的按鈕位置
+        Name: 介面
+        ForceTheme: 固定介面主題
+        ForceThemeDetail: 固定使用指定的介面主題，不隨所選譜面變更
+        SwitchResumeAndRetry: 互換繼續和重試的位置
+        SwitchResumeAndRetryDetail: 在暫停畫面中互換「繼續」和「重試」按鈕的位置
         ShowFPS: 顯示幀率
-        ShowFPSDetail: 調整幀率顯示。
+        ShowFPSDetail: 切換幀率顯示
         ShowDebug: 顯示除錯訊息
-        ShowDebugDetail: 在游戲内顯示除錯訊息 (進階)。
+        ShowDebugDetail: 在遊戲內顯示除錯訊息 (進階)
       FrPmPosition:
         middle: 中間
         infopanel: 訊息欄
@@ -1131,46 +1150,46 @@ Gameplay:
         clickonce: 單擊
         doubleclick: 雙擊
         hold: 長按
-        disable: 禁用
+        disable: 停用
       EarlyLateTextPosition:
         middle: 中間
         bottom: 底部
         top: 頂端
       ScoreDisplay:
-        default: Default
-        predictive: Predictive
-        difference: Difference
-        decrease: Decrease
+        default: 預設
+        predictive: 評級預測
+        difference: 理論值差距
+        decrease: 遞減
       ScoreDisplayDetails:
-        default: 默認顯示模式。擊中音符時分數增加
-        predictive: 當前分數將顯示為與距離最近評級分數之差
-        difference: 當前分數將顯示為與離理論值的分數之差
-        decrease: 當前分數將顯示為與從理論值開始減少分數
+        default: 預設顯示模式。擊中音符時分數增加
+        predictive: 顯示預估分數與最接近的評級門檻之間的差距
+        difference: 顯示目前分數與相同進度下理論值的差距
+        decrease: 分數從理論值開始遞減
       ForceTheme:
-        default: Default
-        light: Light
-        dark: Dark
+        default: 預設
+        light: 淺色
+        dark: 深色
 
 Shutter:
   Composer: 曲師
   Illustrator: 繪師
   Charter: 譜面設計
-  Alias: as
+  Alias: 別名
 
 Storage:
   Confirm: 確認
   ImportErrors: |-
-    以下譜面資料不能被匯入:
+    無法匯入以下譜面資料：
   ImportSummary: |-
     成功匯入了以下譜面資料:
   NoAssetImported: |-
-    沒有譜面資料被匯入。
+    未匯入任何譜面資料。
   ImportConflict:
     Message: |-
       您正在嘗試匯入舊版本的譜面資料，
       請問您想要保留哪個版本?
     ReplaceAsset:
-      以匯入譜面資料取代
+      以匯入的譜面資料取代
     KeepOriginal:
       保留原本的譜面資料
     Identifier: "辨識碼: {0}"
@@ -1182,11 +1201,20 @@ Storage:
     CheckConflict: 檢查衝突
     DeleteAsset: 刪除譜面資料 {0}
     StoreAsset: 儲存譜面資料 {0}
-    Finalizing: 完成中...
+    Finalizing: 正在完成匯入...
 
 Credits:
   Name: 致謝名單
   View: 查看致謝名單
+  Role:
+    LeadProgramming: 主程式設計師
+    Programming: 程式設計
+    VisualDesign: 視覺設計
+    SoundDesign: 音效設計
+    Localization: 在地化
+    QualityAssurance: 品質保證
+    Community: 以及 Arcthesia 和 ArcCreate 社群的所有成員！
+    Sponsor: 特別感謝贊助者
 
 # First Edited by sylvex - 2023/4/25
 # Second edit by ZeErQi27, recharge-sp - 2024/4/11
