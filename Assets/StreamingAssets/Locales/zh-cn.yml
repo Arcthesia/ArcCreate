@@ -1,6 +1,6 @@
 ### 翻译注意事项：
 # 1. 音符名称保持原文并尽量首字母大写，无论是否在句首：Tap、Hold、Arc、Sky note、Trace
-# 2. Timing同样不翻译，位于句首时大写，的timing可以翻译为“时间”一词，请自行判断位于句中时小写Timing group翻译为时间组有些位置
+# 2. Timing 作为事件名时保留原文，句首大写，句中小写；表示物件的时间时译为“时间”。Timing group 译为“时间组”。
 # 3. 为保持与英文原文行数一致，部分段落会添加#为占位
 #
 ######
@@ -19,12 +19,12 @@ Format:
       读取谱面文件{File}时发生错误
       {Error}
     SingleErrorFormat: |-
-      错误位于第{LineNumber}行的{EventType}事件
-      语句内容: "{Content}".
+      错误位于第{LineNumber}行
+      解析的事件类型：{EventType}
+      语句内容："{Content}"
       {Reason}
     SingleErrorShortFormat: |-
-      {EventType}事件
-      错误原因：
+      解析{EventType}事件时发生错误：
       {Reason}
     UnknownException: |-
       未知错误
@@ -38,18 +38,17 @@ Format:
     AudioOffsetInvalid: |-
       无效的音频偏移
     TimingPointDensityFactorInvalid: |-
-      无效的判定点密度
+      无效的判定点密度系数
     BaseTimingInvalid: |-
-      无效的基准timing，请确认您的谱面0ms处存在一条timing语句
+      无效的基准timing，请确认谱面以0ms处的timing事件开头
     IncludeReferencedMultipleTimes: |-
-      工程已经引用了一个谱面文件，但是又重复引用了这个谱面
+      该谱面文件已通过include引入，不能再次引用
     IncludeAReferencedFragment: |-
-      工程已经引用了一个谱面文件的一部分，但是又重复引用了这个谱面
+      该谱面文件已作为片段引用，不能再通过include引入
     TimingGroupPairInvalid: |-
-      时间组符号配对错误。请注意在编辑时间组时用大括号括起来并在结尾加分号“};”
+      时间组符号不匹配。请用大括号包围时间组定义，并以“};”结尾
     DivisorNegative: |-
-      Timing事件的节拍分割参数不能为负数
-    # 原文为“divisor property”，我翻译为“节拍分割参数”，指的是timing语句的第三个参数（四分音符每小节）
+      Timing事件的每小节拍数不能为负数
     DurationNegative: |-
       该类事件的持续时间不能为负数
     DurationZero: |-
@@ -91,7 +90,7 @@ Compose:
     InvalidGroupProperties: |-
       无效的时间组属性 {Message}
     InstructionLimit: |-
-      Lua脚本执行中止：到达指令数量上限{0}
+      Lua脚本执行中止：已达到指令数上限{0}
     InvalidBaseBPM: |-
       无效的基准BPM数值：{0}
     CreateSkyNoteNoValidArc: |-
@@ -100,16 +99,18 @@ Compose:
       ParseKeybind: |-
         解析键位绑定时出现了一个错误："{0}"
       ParseWhitespace: |-
-        无效的键位绑定：键位设置不能为空
+        无效的键位绑定：按键不能是空白字符
       InvalidKeystroke: |-
         无效的键位设置：键位"{0}"的格式错误
       InvalidKey: |-
         无效的键位：键位"{0}"并不匹配任何按键
       InvalidModifier: |-
-        无效的键位指示符：字符串"{0}"并不匹配任何键位指示符
+        无效的修饰键：字符串"{0}"不匹配任何修饰键
       # 原文：“modifier key”，指的是在keybind编辑中用字母代替某些特别的键位
       # 例如c代表ctrl，s代表shift，然后在尖括号中使用，例如<c-s-esc>就是ctrl+shift+esc
       # 详见github wiki的keybind页面
+      DuplicateModifier: |-
+        无效的键位绑定：修饰键"{0}"重复
       InvalidActionPath: |-
         无效的动作路径：字符串"{0}"并不匹配任何动作
     Scenecontrol: |-
@@ -122,7 +123,7 @@ Compose:
       FFmpeg:
         NotFound: |-
           找不到任何FFmpeg可执行文件
-          请确认配置的路径 {0} 是正确路径
+          请检查配置的路径 {0} 是否正确
         Start: |-
           启动位于 {Path} 路径的FFmpeg时发生错误：{Message}
           {StackTrace}
@@ -131,13 +132,13 @@ Compose:
           {StackTrace}
       Audio:
         IncompatibleSfx: |-
-          音效片段{Sfx}不兼容渲染
-          渲染音频声道数量为 {ExpectedChannels} ，渲染音频采样率为 {ExpectedFrequency}，而音频片段的声道数量为{Channels}，采样率为{Frequency}
+          音效片段{Sfx}无法用于渲染
+          渲染要求声道数为{ExpectedChannels}，采样率为{ExpectedFrequency}，该片段的声道数为{Channels}，采样率为{Frequency}
           
  # 通知消息
   Notify:
     FreeCameraEditHelp: |-
-      开始移动相机（鼠标悬停查看更多信息）
+      已启用自由相机（鼠标悬停查看更多信息）
       
       W/A/S/D：向前/向左/向后/向右 移动
       空格：向上移动
@@ -149,14 +150,14 @@ Compose:
       回车：确认
     EmmyLuaGenerated:
       Scenecontrol: |-
-       在当前文件夹下生成了用于 Scenecontrol 的 EmmyLua 模板
-       请使用安装了"tangzx.emmylua"插件的VS Code进行自动填充
+       已在当前工程文件夹中生成 SceneControl 的 EmmyLua 模板
+       在 VS Code 中安装 tangzx.emmylua 扩展即可使用自动补全
       Macros: |-
-       在当前文件夹下生成了用于外置文件的EmmyLua模板
-       请使用安装了"tangzx.emmylua"插件的VS Code进行自动填充
+       已在 Macros 文件夹中生成外置工具的 EmmyLua 模板
+       在 VS Code 中安装 tangzx.emmylua 扩展即可使用自动补全
     Actions:
       CannotMirror: 无法镜像选中的物件
-      NoDragRange: 无法拖动选中物件的timing。请尝试分别拖动物件
+      NoDragRange: 无法同时调整所选物件的时间。请尝试分别拖动物件
     History:
       Execute: |-
         已执行的命令：{Name}
@@ -190,13 +191,13 @@ Compose:
         Vertical: 垂直镜像物件
         Horizontal: 水平镜像物件
       Drag:
-        Timing: 拖动物件timing
+        Timing: 拖动以调整物件时间
         Position: 拖动物件位置
     Clipboard:
       Copy: 复制了{0}个物件
       Cut: 剪切了{0}个物件
-      NamedCopy: 复制了{0}个物件到命名为"{1}"剪贴板
-      NamedCut: 剪切了{0}个物件到命名为"{1}"剪贴板
+      NamedCopy: 已将{0}个物件复制到剪贴板"{1}"
+      NamedCut: 已将{0}个物件剪切到剪贴板"{1}"
     GroupTable:
       AddGroup: 添加了时间组 {Number}
       EditGroup: 编辑了时间组 {Number}
@@ -215,25 +216,25 @@ Compose:
       CreateChart: 在路径 {Path} 下创建了谱面文件
       RemoveChart: 从工程文件中移除了位于路径 {Path} 的谱面文件
     Inspector:
-      InvalidParamameter: 无效参数
+      InvalidParameter: 无效参数
     Measurer:
-      CopyTiming: 已复制当前timing
+      CopyTiming: 已复制光标所在时间
       CopyPosition: 已复制Arc位置
       CopyX: 已复制Arc的x坐标
       CopyY: 已复制Arc的y坐标
     Export:
       Render:
-        Cancelled: 取消渲染
+        Cancelled: 已取消渲染
         Complete: 渲染完成
       Package:
-        Complete: 将包导出到了{0}
+        Complete: 已将谱面包导出到{0}
     Macros:
-      Cancelled: 撤销外置工具
+      Cancelled: 已取消运行外置工具
       Select:
-        Timing: 选择timing
+        Timing: 选择时间
         Position: 选择位置
         Lane: 选择轨道
-      NotFound: 外置工具 "{macroId}" 不存在
+      NotFound: 外置工具 "{0}" 不存在
     Mirror:
       CannotMirror: 没有物件可以被镜像
     Creation:
@@ -249,7 +250,7 @@ Compose:
     RemoveChart:
       Title: 移除谱面文件
       Content: |-
-        您确定要将这个谱面文件从工程中删除吗？
+        您确定要从工程中移除这个谱面文件吗？
 
         这个谱面文件本身并不会被删除，之后还可以将其重新添加到工程中，但是和它相关的元数据将会丢失
       Yes: 移除
@@ -264,8 +265,8 @@ Compose:
     LoadChartError:
       Title: 错误
       Content: |-
-        加载路径位于  {ChartPath}的谱面文件时发生错误
-        您可以选择在外部编辑器中修复该错误，也可以关闭此对话框并使用"<>{TabName}"面板修复
+        加载位于 {ChartPath} 的谱面文件时发生错误
+        您可以在外部文本编辑器中修复此错误，也可以关闭此对话框后使用“<> {TabName}”面板修复
         
         错误信息：
         {Content}
@@ -293,9 +294,9 @@ Compose:
     # 右键菜单的文本
     Actions:
       Camera:
-        Name: Camera
+        Name: 相机
         FreeCamera:
-          Name: 移动相机
+          Name: 启用自由相机
           Confirm: 确认
           Cancel: 取消
           Faster: 移速增加
@@ -352,15 +353,15 @@ Compose:
         Single: 选择物件
         Add: 拖拽选择
         Remove: 拖拽取消选择
-        Toggle: 选择
+        Toggle: 切换选中状态
         RangeSelect:
-          Name: 段落选中
+          Name: 范围选择
           Confirm: 确认
           Cancel: 取消
       Measure:
         Name: 坐标测量
         Start:
-          Name: 坐标测量
+          Name: 打开测量工具
           Confirm: 确认
           Cancel: 取消
           CopyTiming: 复制测量时间
@@ -388,22 +389,22 @@ Compose:
           Name: 添加物件
           Confirm: 确认
           Cancel: 取消
-          ToggleFreeSky: 切换至Single Arc Tap
+          ToggleFreeSky: 切换 Sky note 自由放置模式
       NotePallete:
-        Name: Note颜色选取
+        Name: 物件选择
         Arc: 
-          Name: 音弧
+          Name: Arc
           Blue: 蓝（0）
           Red: 红（1）
           Green: 绿（2）
         ArcAlt: 
-          Name: 音轨
+          Name: Arc / Trace（备选）
           Blue: 蓝（0）
           Red: 红（1）
           Green: 绿（2）
-        Sky: 天键
-        Tap: 地键
-        Hold: 长条
+        Sky: Sky
+        Tap: Tap
+        Hold: Hold
         Idle: 不创建
       Delete:
         Name: 删除
@@ -411,21 +412,21 @@ Compose:
       Mirror:
         Name: 镜像
         Horizontal: 水平镜像
-        HorizontalNoColorSwitch: 水平镜像（无视颜色）
+        HorizontalNoColorSwitch: 水平镜像（保持颜色不变）
         Vertical: 垂直镜像
       Dragging:
         Name: 拖拽
         Timing:
           Name: 拖拽时间
           Confirm: 确认
-          Cancel: 
-          CycleSkyNoteMode: 切换天键的放置模式
+          Cancel: 取消
+          CycleSkyNoteMode: 切换 Sky note 放置模式
         
         Position:
           Name: 拖拽坐标
           Confirm: 确认
           Cancel: 取消
-          CycleSkyNoteMode: 切换天键的放置模式
+          CycleSkyNoteMode: 切换 Sky note 放置模式
       Render:
         Name: 渲染
         Start:
@@ -435,15 +436,15 @@ Compose:
         TogglePlay: 播放/暂停
         PlayReturn:
           Name: 播放
-          Return: 播放/返回
+          Return: 暂停并返回
           Pause: 暂停
         IncreaseSpeed: 增加播放速度
-        DecreaseSpeed: 减少播放速度
+        DecreaseSpeed: 降低播放速度
           
   Grid:
     # 请只编辑注释的行（开头为“--”的行）
     DefaultScript: |-
-      -- 这是一个LUA脚本。请参阅“这是LUA脚本”中的完整文档。请参阅完整的文档，网址为：https://github.com/Arcthesia/ArcCreate/wiki/Grid-settings
+      -- 这是一个 Lua 脚本。完整文档请参阅 https://github.com/Arcthesia/ArcCreate/wiki/Grid-settings
       -- 配置代码
       -- 选择以下模板之一：4k、6k、oob4k、oob6k
       local useTemplate = "4k"
@@ -452,7 +453,7 @@ Compose:
           y = 0.25,
       }
 
-      -- Change grid color here
+      -- 在此修改网格颜色
       local color = {
           ftr = {
               area = rgba(0, 200, 0, 48),
@@ -470,7 +471,7 @@ Compose:
           panel = rgba(255, 255, 255, 16),
       }
 
-      -- INTERNAL
+      -- 内部实现
       local templates = {}
       templates["4k"] = {
           left = -0.5,
@@ -664,7 +665,7 @@ Compose:
         Composer: 曲师
         Illustrator: 插画作者
         Charter: 谱师
-        Alias: 谱师假名（马甲）
+        Alias: 谱师别名
         BPM: BPM
         BaseBPM: 基准BPM
         BPMText: BPM文本
@@ -681,12 +682,12 @@ Compose:
         Background: 背景
         Video: 视频
         Skin: 外观
-        Side: 风格侧
+        Side: 谱面侧别
         Note: 物件
         Particle: 粒子特效
         Accent: 判定线和连击数
         Track: 轨道
-        SingleLine: 单曲装饰线
+        SingleLine: 两侧装饰线
         Colors: 颜色设置
         TraceBody: Trace主体
         Shadow: 阴影
@@ -700,21 +701,21 @@ Compose:
           没有加载工程
           请新建或打开一个工程
         RawEditorFileTooLarge: |-
-          文件大于1000kb，文字輸入编辑已停用
-        Shutter: 加载界面
-        ShowShutter: 显示加载界面
-        HideShutter: 隐藏加载界面
+          文件大小超过1000 KB，已停用文本编辑器
+        Shutter: 过场动画
+        ShowShutter: 显示过场动画
+        HideShutter: 隐藏过场动画
         PreviewSegment: 预览片段
         CustomChartPath: 使用自定义名称 (高级)
       Options:
-        Inherit: 不变
+        Inherit: 继承
         Light: 光芒侧
         Conflict: 纷争侧
         Colorless: 消色侧
         MiraiLight: Mirai光芒侧
         MiraiConflict: Mirai纷争侧
         Dynamix: Dynamix
-        Black: Black
+        Black: 黑色
         Nijuusei: Nijuusei
         Rei: Rei
         DarkVs: DarkVs
@@ -751,11 +752,11 @@ Compose:
         AutoReload: 自动重新加载
         GenerateEmmyLua: 生成 EmmyLua
         Reload: 重新加载
-        FreeCamera: 自由camera
+        FreeCamera: 自由相机
       Mode:
         Timing: Timing
-        Camera: Camera
-        Scenecontrol: Scene
+        Camera: 相机
+        Scenecontrol: 场景控制
     # 输出面板
     Export:
       Render:
@@ -768,8 +769,8 @@ Compose:
           Name: 预设
           Reset: 重置
           FourK: 4K
-          FullHD: FHD
-          Compact: 标清
+          FullHD: Full HD
+          Compact: 小体积
         Settings:
           Name: 设置
           From: 从
@@ -783,8 +784,8 @@ Compose:
             Default: "{0} (默认质量)"
             High: "{0} (低质量)"
           FPS: FPS
-          Size: 尺寸
-          ShowShutter: 显示加载界面
+          Size: 分辨率
+          ShowShutter: 显示过场动画
         Start: 开始渲染
         Cancel: 取消渲染
         Status: |-
@@ -797,8 +798,9 @@ Compose:
           导出一个可分享给其他玩家的 .arcpkg 谱面包
         Publisher: 发布者
         Package: 谱面包
+        SaveTo: 保存到
         Version: 版本
-        BlankField: 请输入发布者和谱面包名信息
+        BlankField: 请输入发布者和谱面包名称
         Identifier: "您的谱面包标识符是：{0}"
         Export: 导出
     # 编辑器设置面板
@@ -808,23 +810,24 @@ Compose:
           Name: 本地化设置
           Language: 语言
           Reload: 重新加载本地化文件
-          CheckMissing: 检查丢失条目
+          CheckMissing: 检查缺失词条
         Gameplay:
           Name: 游玩设置
           Speed: 流速
           AspectRatio: 画面比例
           Indicator: FC/AP指示灯
           MaxIndicator: 打开理论值指示灯
-          Colorblind: 使用色彩辅助模式的Arc颜色
+          Colorblind: 使用色彩辅助模式的Arc配色
+          ClassicArcParticle: 经典Arc粒子特效
           ScoreDisplay: 分数显示样式
         Judgement:
-          Name: 判断设置
+          Name: 判定设置
           NotUsedInAutoOrIdle: "在使用【自动】或【无操作】输入模式时，以下这些选项将不起作用："
-          EarlyLatePosition: Early/Late显示位置
-          ShowMsDifference: 显示与Perfect (Max)的ms差距
-          ShowJudgement: "判断显示设置："
+          EarlyLatePosition: 【过早/过晚】显示位置
+          ShowMsDifference: 显示判定偏差（毫秒）
+          ShowJudgement: "显示判定："
           ShowMax: Perfect (Max)
-          ShowPerfect: Perfect (Early/Late)
+          ShowPerfect: Perfect【过早/过晚】
           ShowGood: Good
           ShowMiss: Miss
         Grid:
@@ -833,15 +836,15 @@ Compose:
           UseDefault: 使用默认设置
           FromLane: 起始轨道
           ToLane: 结束轨道
-          ScaleGrid: 和天空判定线成比例
+          ScaleGrid: 随天空判定线缩放
           Gridline: 定义网格线
           Script: Lua脚本
         AudioVolume:
           Name: 音频设置
           Music: 音乐音量
           Effect: 音效音量
-          GlobalOffset: 音频偏移
-          SyncToDSPTime: 音频同步
+          GlobalOffset: 全局偏移
+          SyncToDSPTime: 同步到DSP时钟
         Display:
           Name: 显示设置
           Vsync:  垂直同步
@@ -855,6 +858,7 @@ Compose:
           BlockCreatingOverlappedNotes: 阻止创建重叠的物件
           EnableEditingArctapWidth: 允许编辑Sky note的宽度
           ShowKeybindHint: 显示键位绑定提示
+          SnapFloorNoteWithGrid: 将地面物件吸附到网格
         Files:
           Name: 文件设置
           Backup: 保存时创建备份
@@ -885,7 +889,7 @@ Compose:
         ShowGrid: 显示网格线
         HideGrid: 隐藏网格线
         Measure: 测量
-        RangeSelect: 段落选中
+        RangeSelect: 范围选择
       Macros:
     # 应该翻译为宏，但是外置工具更顺口
         Name: 外置工具
@@ -912,7 +916,7 @@ Compose:
         SelectArctap: 选中Sky note
     Startup:
       Discord: 加入Discord服务器
-      Kofi: 请我们喝杯咖啡
+      Kofi: 在 Ko-fi 上支持我们
       Version: "当前版本: {0}"
       Recent: 最近打开
 
@@ -923,11 +927,11 @@ Remote:
     Listening: |-
       正在监听广播……
       <size=20>
-      在您的桌面ArcCreate客户端上打开“远程连接”标签页并点击“开始广播”开始游玩</size>
+      请在桌面版 ArcCreate 中打开“远程连接”标签页，点击“开始广播”。</size>
     ManualIP: |-
       等待桌面客户端连接
       <size=20>
-      在您的桌面ArcCreate客户端上打开“远程连接”标签页并输入IP地址：{0}。</size>
+      请在桌面版 ArcCreate 中打开“远程连接”标签页，输入IP地址：{0}。</size>
     Found: |-
       从以下设备接收到广播
       选择一个设备以继续
@@ -938,13 +942,13 @@ Remote:
       接收数据（{0}）
   Description:
     Idle: |-
-      没有连接测试游玩设备
-      开始广播来寻找设备。请确认这台设备和测试游玩的设备在同一个本地网络中，并且测试游玩的设备正在监听广播
+      尚未连接试玩设备
+      开始广播以查找设备。请确保两台设备在同一局域网内，且试玩设备正在监听广播
     Broadcasting: |-
       广播码：{0}
-      在测试游玩设备上选择选项并输入广播码来开始游玩
+      请在试玩设备上选择与此广播码对应的选项，开始会话
     Connected: |-
-      连接到了测试游玩设备：{0}:{1}
+      已连接到试玩设备：{0}:{1}
   Actions:
     Broadcast: 开始广播
     AbortBroadcast: 停止广播
@@ -966,7 +970,7 @@ Remote:
     Settings:
       Name: 设置
       Offset: 设备偏移
-      Speed: 设备速度
+      Speed: 设备端音符流速
       MusicVolume: 音乐音量
       EffectVolume: 音效音量
     StartTiming: 从时间点开始游玩
@@ -976,7 +980,7 @@ Remote:
     ShowDebug: 显示调试信息
     ManualIP: 手动输入IP
   Window:
-    Name: 远程
+    Name: 远程连接
     SyncChart: 同步谱面
     SyncTiming: 同步时间
 
@@ -992,7 +996,7 @@ Gameplay:
       尝试加载位于路径 {Path} 的图片时发生错误
       {Error}
     Scenecontrol: |-
-      尝试加载位于路径 {Path} 的SceneControl json时发生错误
+      尝试加载位于路径 {Path} 的SceneControl JSON文件时发生错误
       {Error}
     ScenecontrolSprite: |-
       尝试加载位于路径 {Path} 的SceneControl精灵图时发生错误
@@ -1000,13 +1004,13 @@ Gameplay:
     Load: |-
       尝试加载 {ChartPath} 路径下的谱面 {Identifier} 时发生未知错误
       错误信息：{Message}
-      堆栈追踪：
+      堆栈跟踪：
       {StackTrace}
   HUD:
-    Play: 返回
+    Play: 继续
     Retry: 重试
     Return: 退出
-    AudioDeviceChange: 检测到音频设备发生变化，ArcCreate将强制返回选择菜单
+    AudioDeviceChange: 检测到音频设备发生变化，ArcCreate将强制返回选曲界面
     Confirm: 确认
   Practice:
     PlaybackSpeed: 播放速度
@@ -1027,7 +1031,7 @@ Gameplay:
     PackDeleteConfirmation: |-
       您正在删除谱面包：
       <color=#FFFFFFB4>{0}</color>
-      您是否也想要删除掉属于这个谱面包的所有谱面，或者是保留谱面只删除这个谱面包？
+      您想一并删除包内的所有谱面，还是保留谱面、仅删除谱面包？
     CannotDeleteDefault: |-
       无法删除默认资源
     EnablePractice: |-
@@ -1040,7 +1044,7 @@ Gameplay:
       Keep: 保留
       Done: 完成
     List:
-      RemoteTestplay: 远程测试游玩
+      RemoteTestplay: 远程试玩
       Import: 导入谱面包
       Community: 社区
       AllSongs: 所有曲目
@@ -1048,7 +1052,7 @@ Gameplay:
     Info:
       Undefined:
         Title: 未命名
-        Composer: N/A
+        Composer: 未知
         Charter: 未知
       Charter: '谱师：{0}'
     Sort:
@@ -1058,7 +1062,7 @@ Gameplay:
       difficulty: 难度
       grade: 评级
       playcount: 游玩次数
-      rating: 打分
+      rating: 评分
       score: 分数
       title: 标题
     SortPack:
@@ -1067,10 +1071,10 @@ Gameplay:
       addeddate: 添加时间
     Group:
       none: 无
-      difficulty: 等级
+      difficulty: 难度
       grade: 评级
-      rank: 通关
-      rating: 打分
+      rank: 通关状态
+      rating: 评分
       charter: 谱师
     History:
       Best: 最佳成绩
@@ -1081,7 +1085,7 @@ Gameplay:
         Auto: 自动游玩
         Practice: 练习模式
       Modifier:
-        Name: 镜像模式
+        Name: 游玩选项
         Mirror: 镜像
     Settings:
       Name: 设置
@@ -1090,25 +1094,25 @@ Gameplay:
         Name: 玩法
         Speed: 音符流速
         SpeedDetail: |-
-          控制音符的下落速度
+          调整音符接近判定区域的速度
         EarlyLatePerfectDisplay: Perfect【过早/过晚】
         EarlyLatePerfectDisplayDetail: |-
-          开启后会在完美(Perfect)时显示【过早/过晚】
+          开启后，Perfect判定也会显示【过早/过晚】
         EnablePractice: 启用练习模式
-        ShowMsDifference: 显示各个判断的ms差距
-        ShowMsDifferenceDetail: 显示各个判断精确的ms差距，而不是【过早/过晚】
+        ShowMsDifference: 显示判定偏差（毫秒）
+        ShowMsDifferenceDetail: 用精确到毫秒的时间偏差代替【过早/过晚】提示
         HidePause: 隐藏暂停按钮
-        PauseMode: 暂停模式
+        PauseMode: 暂停按钮操作方式
       Audio:
         Name: 音频
-        Offset: 偏移率
+        Offset: 音频偏移
         OffsetDetail: |-
-          调整音乐的同步性
-          如果EARLY过多请点击减少（-），如果LATE过多请点击增加（+）
+          调整音乐与谱面的同步
+          LATE偏多时请增大偏移量，EARLY偏多时请减小偏移量
         Calibrate:
           Button: 校准
-          Title: 校准偏移率
-          SubTitle: 随着节奏点击按钮，调整偏移率
+          Title: 校准音频偏移
+          SubTitle: 跟随节奏点击按钮，调整偏移量
         MusicAudio: 音乐音量
         MusicAudioDetail: |-
           调节游玩过程中的音乐音量
@@ -1118,37 +1122,39 @@ Gameplay:
       Visual:
         Name: 视觉
         Colorblind: 色彩辅助
-        ColorblindDetail: 开启以改变音弧配色
+        ColorblindDetail: 开启后使用另一套Arc配色
+        ClassicArcParticle: 经典Arc粒子特效
+        ClassicArcParticleDetail: 粒子特效不随Arc颜色变化
         FrPmDisplay: FC/AP指示灯
         FrPmDisplayDetail: 调整FC/AP指示灯的显示位置
         MaxDisplay: 理论值指示灯
-        MaxDisplayDetail: 开启后将切换为理论值（AP+）指示灯
+        MaxDisplayDetail: 切换理论值（AP+）指示灯的显示状态
         EarlyLateDisplay: 【过早/过晚】位置
-        EarlyLateDisplayDetail: 调整【过早/过晚】判断的显示位置
+        EarlyLateDisplayDetail: 调整【过早/过晚】提示的显示位置
         ScoreDisplay: 分数显示样式
         LimitFramerate: 限制帧率
         LimitFramerateDetail: 限制帧率为60帧以省电，可能会增加延迟
-        DisableAdvancedGraphics: 图像质量
-        DisableAdvancedGraphicsDetails: 使用较低的图像质量以确保设备运行稳定
+        DisableAdvancedGraphics: 禁用高级图形效果
+        DisableAdvancedGraphicsDetails: 关闭后处理和视频背景可提升性能
       Judgement:
-        Name: 判断显示
-        ShowMax: 显示Perfect (Max)判断
-        ShowPerfect: 显示Perfect (Early/Late)判断
-        ShowGood: 显示Good判断
-        ShowMiss: 显示Miss判断
+        Name: 判定显示
+        ShowMax: 显示Perfect (Max)判定
+        ShowPerfect: 显示Perfect【过早/过晚】判定
+        ShowGood: 显示Good判定
+        ShowMiss: 显示Miss判定
       Interface:
         Name: 界面
-        ForceTheme: UI主题
-        ForceThemeDetail: UI主题界面将始终按照当前所选的主题显示，而与当前选择的谱面无关
-        SwitchResumeAndRetry: 切换返回和重试的位置
-        SwitchResumeAndRetryDetail: 在【暂停】界面中互换【返回】和【重试】的按钮位置
+        ForceTheme: 固定界面主题
+        ForceThemeDetail: 固定界面主题，使其不随所选谱面变化
+        SwitchResumeAndRetry: 互换继续和重试的位置
+        SwitchResumeAndRetryDetail: 在暂停界面中互换【继续】和【重试】按钮的位置
         ShowFPS: 显示FPS
-        ShowFPSDetail: 开启后会在左下角显示FPS等参数
+        ShowFPSDetail: 切换帧率显示
         ShowDebug: 显示调试信息
         ShowDebugDetail: 在游玩过程中显示调试信息（高级）
       FrPmPosition:
-        middle: 连击数量
-        infopanel: 界面顶端
+        middle: 界面中间
+        infopanel: 信息面板
         off: 关闭
       PauseMode:
         clickonce: 单击
@@ -1160,25 +1166,25 @@ Gameplay:
         bottom: 界面底部
         top: 界面顶端
       ScoreDisplay:
-        default: Default
-        predictive: Predictive
-        difference: Difference
-        decrease: Decrease
+        default: 默认
+        predictive: 评级预测
+        difference: 理论值分差
+        decrease: 递减
       ScoreDisplayDetails:
         default: 默认显示模式。击中音符时分数增加
-        predictive: 当前分数将显示为与距离最近评级分数之差
-        difference: 当前分数将显示为与离理论值的分数之差
-        decrease: 当前分数将显示为与从理论值开始减少分数
+        predictive: 显示预计最终得分与最近的评级分数线之差
+        difference: 显示当前得分与同一进度下理论值的差距
+        decrease: 分数从理论值开始，随失分递减
       ForceTheme:
-        default: Default
-        light: Light
-        dark: Dark
+        default: 默认
+        light: 浅色
+        dark: 深色
 
 Shutter:
   Composer: 音乐
   Illustrator: 插画
   Charter: 谱面设计
-  Alias: 作为
+  Alias: 别名
     
 Storage:
   Confirm: 确认
@@ -1201,7 +1207,7 @@ Storage:
   Loading:
     Message: '正在加载：{0}……'
     Archive: 正在解包
-    ValidatePackage: 正在验证包
+    ValidatePackage: 正在验证谱面包
     CheckConflict: 正在检查冲突
     DeleteAsset: 正在删除资源{0}
     StoreAsset: 正在保存资源{0}
@@ -1211,7 +1217,7 @@ Credits:
   Name: 制作组名单
   View: 查看制作组名单
   Role:
-    LeadProgramming: 程序开发负责
+    LeadProgramming: 主程序员
     Programming: 程序开发
     VisualDesign: 视觉设计
     SoundDesign: 音效设计

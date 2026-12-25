@@ -24,8 +24,8 @@ Exiatist
 [es-es]: Alaiskai
 [pt-br]: PedSen
 [vi]: Himori
-[zh-cn]: HaloSense
-[zh-tw]: Sylvexia
+[zh-cn]: HaloSense, Foster1202
+[zh-tw]: Sylvexia, Foster1202
 [pl]: unauthorized:paradox
 
 <size=33><b>{Credits.Role.QualityAssurance}</b></size>
