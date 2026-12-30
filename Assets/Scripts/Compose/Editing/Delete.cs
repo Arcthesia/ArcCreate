@@ -16,36 +16,36 @@ namespace ArcCreate.Compose.Editing
         public void Execute()
         {
             List<ArcEvent> list = new List<ArcEvent>();
+            List<Arc> freeArcBlacklist = new List<Arc>();
             foreach (var note in Services.Selection.SelectedNotes)
             {
-                list.Add(note);
-                if (note is Arc arc)
-                {
-                    var arctaps = Services.Gameplay.Chart.GetAll<ArcTap>()
-                        .Where(at => at.Arc == arc);
-                    list.AddRange(arctaps);
-                }
-
-                if (note is ArcTap arctap
+                var note1 = note;
+                
+                if (note1 is ArcTap arctap
                  && arctap.Arc != null
                  && arctap.Arc.Timing >= arctap.Arc.EndTiming - 1
                  && arctap.Arc.XStart == arctap.Arc.XEnd
                  && arctap.Arc.YStart == arctap.Arc.YEnd)
                 {
-                    var arctaps = Services.Gameplay.Chart.GetAll<ArcTap>()
-                        .Where(at => at.Arc == arctap.Arc);
-                    if (arctaps.Count() > 1)
-                    {
-                        // Don't delete every arctap and trace first
-                        list.AddRange(arctaps);
-                        list.RemoveAt(list.Count - 1);
+                    // Delegate deletion to parent arc, which will then delete all its arctaps
+                    if (!freeArcBlacklist.Contains(arctap.Arc) && !Services.Selection.SelectedNotes.Contains(arctap.Arc)) {
+                        freeArcBlacklist.Add(arctap.Arc);
+                        note1 = arctap.Arc;
                     }
                     else
                     {
-                        list.Add(arctap.Arc);
-                        list.AddRange(arctaps);
+                        continue;
                     }
                 }
+                
+                if (note1 is Arc arc)
+                {
+                    var arctaps = Services.Gameplay.Chart.GetAll<ArcTap>()
+                        .Where(at => at.Arc == arc);
+                    list.AddRange(arctaps);
+                }
+                
+                list.Add(note1);
             }
 
             Services.History.AddCommand(new EventCommand(
