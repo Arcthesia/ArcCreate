@@ -396,11 +396,13 @@ Compose:
           Blue: 蓝（0）
           Red: 红（1）
           Green: 绿（2）
+          Gray: 灰（3）
         ArcAlt: 
           Name: 音轨
           Blue: 蓝（0）
           Red: 红（1）
           Green: 绿（2）
+          Gray: 灰（3）
         Sky: 天键
         Tap: 地键
         Hold: 长条
@@ -694,6 +696,7 @@ Compose:
         Blue: 蓝（0）
         Red: 红（1）
         Green: 绿（2）
+        Gray: 灰（3）
         Custom: 自定义
         AddArcColor: 添加Arc颜色
         NoProjectLoaded: |-
@@ -715,6 +718,13 @@ Compose:
         MiraiConflict: Mirai纷争侧
         Dynamix: Dynamix
         Black: Black
+        DarkLephon: Dark Lephon
+        TouhouBullet: Touhou Bullet
+        TouhouLight: Touhou Light
+        UndertaleConflict: Undertale Conflict
+        UndertaleLight: Undertale Light
+        MaculaConflict: Macula Conflict
+        MaculaLight: Macula Light
         Nijuusei: Nijuusei
         Rei: Rei
         DarkVs: DarkVs
@@ -729,6 +739,7 @@ Compose:
         Future: Future
         Eternal: Eternal
         Beyond: Beyond
+        Inscribed: Inscribed
     Timeline:
       Label:
         Offset: 偏移

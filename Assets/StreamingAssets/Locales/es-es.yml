@@ -385,11 +385,13 @@ Compose:
           Blue: Arco azul
           Red: Arco rojo
           Green: Arco verde
+          Gray: Arco gris
         ArcAlt: 
           Name: Arco (alt)
           Blue: Arco azul
           Red: Arco rojo
           Green: Arco verde
+          Gray: Arco gris
         Sky: Flotante
         Tap: Tap
         Hold: Hold
@@ -682,6 +684,7 @@ Compose:
         Blue: Azul
         Red: Rojo
         Green: Verde
+        Gray: Gris
         Custom: <size=12>Personalizado</size>
         AddArcColor: Añadir color a arco
         NoProjectLoaded: |-
@@ -703,6 +706,13 @@ Compose:
         MiraiConflict: Mirai (Conflicto)
         Dynamix: Dynamix
         Black: Negro
+        DarkLephon: Dark Lephon
+        TouhouBullet: Touhou Bullet
+        TouhouLight: Touhou Light
+        UndertaleConflict: Undertale Conflict
+        UndertaleLight: Undertale Light
+        MaculaConflict: Macula Conflict
+        MaculaLight: Macula Light
         Nijuusei: Nijuusei
         Rei: Rei
         DarkVs: DarkVs
@@ -717,6 +727,7 @@ Compose:
         Future: Future
         Eternal: Eternal
         Beyond: Beyond
+        Inscribed: Inscribed
     Timeline:
       Label:
         Offset: Desplazamiento
