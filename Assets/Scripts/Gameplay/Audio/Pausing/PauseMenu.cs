@@ -24,6 +24,7 @@ namespace ArcCreate.Gameplay.Audio
         [SerializeField] private GameObject normalLayout;
         [SerializeField] private GameObject reversedLayout;
         [SerializeField] private GameObject promptAudioConfigChange;
+        [SerializeField] private GameObject hudParent;
         private TransitionSequence retryTransition;
 
         private void Awake()
@@ -131,6 +132,10 @@ namespace ArcCreate.Gameplay.Audio
                 }
 
                 pauseScreen.SetActive(true);
+                if (gameplayData.EnablePracticeMode.Value)
+                {
+                    hudParent.SetActive(false);
+                }
                 Services.Audio.Pause();
             }
         }
@@ -138,6 +143,7 @@ namespace ArcCreate.Gameplay.Audio
         private void OnPlayButton()
         {
             pauseScreen.SetActive(false);
+            hudParent.SetActive(true);
             Services.Audio.ResumeWithDelay(Values.DelayBeforeAudioResume, false);
             Services.Judgement.RefreshInputHandler();
             DisablePauseButton().Forget();
