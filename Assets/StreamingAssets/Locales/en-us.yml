@@ -1007,7 +1007,7 @@ Gameplay:
       Off: Repeat Off
       From: Set starting point
       To: Set ending point 
-    Timing: Timing
+    Timing: Change Timing
   Selection:
     SelectStatus:
       Singular: |-
