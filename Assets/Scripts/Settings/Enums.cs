@@ -46,4 +46,10 @@ namespace ArcCreate
         Hold = 2,
         Disable = 3,
     }
+    
+    public enum TimelineMode
+    {
+        Point = 0,
+        Drag = 1
+    }
 }

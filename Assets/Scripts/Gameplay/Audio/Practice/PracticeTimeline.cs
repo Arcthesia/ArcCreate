@@ -1,3 +1,4 @@
+using System;
 using ArcCreate.Utility;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -20,9 +21,35 @@ namespace ArcCreate.Gameplay.Audio.Practice
 
         public void OnDrag(PointerEventData eventData)
         {
+            
             RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, eventData.position, viewCamera, out Vector2 local);
-            float t = Mathf.Clamp(local.x / rect.rect.width, -0.5f, 0.5f) + 0.5f;
-            int timing = Mathf.RoundToInt(t * Services.Audio.AudioLength);
+            int timing;
+            
+            TimelineMode mode = (TimelineMode)Settings.TimelineMode.Value;
+            switch (mode)
+            {
+                case TimelineMode.Point:
+                    {
+                        float t = Mathf.Clamp(local.x / rect.rect.width, -0.5f, 0.5f) + 0.5f;
+                        timing = Mathf.RoundToInt(t * Services.Audio.AudioLength);
+                        break;
+                    }
+                case TimelineMode.Drag:
+                    {
+                        RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, eventData.position - eventData.delta, viewCamera, out Vector2 local0);
+                
+                        float t = (local.x - local0.x) / rect.rect.width;
+                        int delta = Mathf.RoundToInt(t * Services.Audio.AudioLength);
+                        timing = Math.Clamp(Services.Audio.AudioTiming + delta, 0, Services.Audio.AudioLength);
+                        break;
+                    }
+                default:
+                    {
+                        timing = Services.Audio.AudioTiming;
+                        break;
+                    }
+            }
+            
             Services.Audio.AudioTiming = timing;
             Services.Audio.SetResumeAt(timing);
         }
