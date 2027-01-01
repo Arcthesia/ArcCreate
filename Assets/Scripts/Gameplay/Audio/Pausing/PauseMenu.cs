@@ -24,7 +24,12 @@ namespace ArcCreate.Gameplay.Audio
         [SerializeField] private GameObject reversedLayout;
         [SerializeField] private GameObject promptAudioConfigChange;
         [SerializeField] private GameObject hudParent;
+        [SerializeField] private GameObject hideableParent;
+        [SerializeField] private Button hideButton;
+        [SerializeField] private GameObject hideOff;
+        [SerializeField] private GameObject hideOn;
         private TransitionSequence retryTransition;
+        private bool hidden = false;
 
         private void Awake()
         {
@@ -43,6 +48,8 @@ namespace ArcCreate.Gameplay.Audio
             {
                 returnButton.onClick.AddListener(OnReturnButton);
             }
+            
+            hideButton.onClick.AddListener(OnHideButton);
 
             Application.focusChanged += OnFocusChange;
             gameplayData.EnablePracticeMode.OnValueChange += SetPracticeMode;
@@ -89,6 +96,8 @@ namespace ArcCreate.Gameplay.Audio
             {
                 returnButton.onClick.RemoveListener(OnReturnButton);
             }
+            
+            hideButton.onClick.RemoveListener(OnHideButton);
 
             Application.focusChanged -= OnFocusChange;
             gameplayData.EnablePracticeMode.OnValueChange -= SetPracticeMode;
@@ -187,10 +196,20 @@ namespace ArcCreate.Gameplay.Audio
             SceneTransitionManager.Instance.SetTransition(transition);
             SceneTransitionManager.Instance.SwitchScene(SceneNames.SelectScene).Forget();
         }
+        
+        private void OnHideButton()
+        {
+            hidden = !hidden;
+            hideableParent.SetActive(!hidden);
+            hideOn.SetActive(hidden);
+            hideOff.SetActive(!hidden);
+            hudParent.SetActive(hidden || !gameplayData.EnablePracticeMode.Value);
+        }
 
         private void SetPracticeMode(bool enable)
         {
             practiceMenu.gameObject.SetActive(enable);
+            hideButton.gameObject.SetActive(enable);
             pauseControl.SetActive(!enable);
         }
     }
