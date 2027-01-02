@@ -20,6 +20,11 @@ namespace ArcCreate.Gameplay.Audio.Practice
         [SerializeField] private Button repeatOnButton;
         [SerializeField] private Button repeatFromButton;
         [SerializeField] private Button repeatToButton;
+        
+        [Header("Timing")]
+        [SerializeField] private Button backButton;
+        [SerializeField] private Button forwardButton;
+        
         private int repeatToTiming;
         private int repeatFromTiming;
         private bool repeat;
@@ -37,6 +42,8 @@ namespace ArcCreate.Gameplay.Audio.Practice
             repeatOnButton.onClick.AddListener(TurnRepeatOn);
             repeatFromButton.onClick.AddListener(SetRepeatFrom);
             repeatToButton.onClick.AddListener(SetRepeatTo);
+            backButton.onClick.AddListener(JumpBack);
+            forwardButton.onClick.AddListener(JumpForward);
         }
 
         private void OnDestroy()
@@ -48,6 +55,8 @@ namespace ArcCreate.Gameplay.Audio.Practice
             repeatOnButton.onClick.RemoveListener(TurnRepeatOn);
             repeatFromButton.onClick.RemoveListener(SetRepeatFrom);
             repeatToButton.onClick.RemoveListener(SetRepeatTo);
+            backButton.onClick.RemoveListener(JumpBack);
+            forwardButton.onClick.RemoveListener(JumpForward);
         }
 
         private void OnClipChange(AudioClip clip)
@@ -117,6 +126,29 @@ namespace ArcCreate.Gameplay.Audio.Practice
                 Services.Audio.Pause();
                 Services.Audio.PlayWithDelay(repeatFromTiming, 200);
             }
+        }
+
+        private void JumpBack()
+        {
+            int timing = Services.Audio.AudioTiming;
+            int duration = JumpDuration(gameplayData.PlaybackSpeed.Value);
+            int newTiming = Mathf.Clamp(timing - duration, 0, Services.Audio.AudioLength);
+            Services.Audio.AudioTiming = newTiming;
+            Services.Audio.SetResumeAt(newTiming);
+        }
+
+        private void JumpForward()
+        {
+            int timing = Services.Audio.AudioTiming;
+            int duration = JumpDuration(gameplayData.PlaybackSpeed.Value);
+            int newTiming = Mathf.Clamp(timing + duration, 0, Services.Audio.AudioLength);
+            Services.Audio.AudioTiming = newTiming;
+            Services.Audio.SetResumeAt(newTiming);
+        }
+
+        private int JumpDuration(float speed)
+        {
+            return Mathf.RoundToInt(5000 * speed);
         }
     }
 }

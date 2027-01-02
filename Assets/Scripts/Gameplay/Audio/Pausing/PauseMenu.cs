@@ -19,12 +19,17 @@ namespace ArcCreate.Gameplay.Audio
         [SerializeField] private Button[] retryButtons;
         [SerializeField] private Button[] returnButtons;
         [SerializeField] private PracticeMenu practiceMenu;
-        [SerializeField] private PracticeTimingControl practiceTimingControl;
         [SerializeField] private GameObject pauseControl;
         [SerializeField] private GameObject normalLayout;
         [SerializeField] private GameObject reversedLayout;
         [SerializeField] private GameObject promptAudioConfigChange;
+        [SerializeField] private GameObject hudParent;
+        [SerializeField] private GameObject hideableParent;
+        [SerializeField] private Button hideButton;
+        [SerializeField] private GameObject hideOff;
+        [SerializeField] private GameObject hideOn;
         private TransitionSequence retryTransition;
+        private bool hidden = false;
 
         private void Awake()
         {
@@ -43,6 +48,8 @@ namespace ArcCreate.Gameplay.Audio
             {
                 returnButton.onClick.AddListener(OnReturnButton);
             }
+            
+            hideButton.onClick.AddListener(OnHideButton);
 
             Application.focusChanged += OnFocusChange;
             gameplayData.EnablePracticeMode.OnValueChange += SetPracticeMode;
@@ -89,6 +96,8 @@ namespace ArcCreate.Gameplay.Audio
             {
                 returnButton.onClick.RemoveListener(OnReturnButton);
             }
+            
+            hideButton.onClick.RemoveListener(OnHideButton);
 
             Application.focusChanged -= OnFocusChange;
             gameplayData.EnablePracticeMode.OnValueChange -= SetPracticeMode;
@@ -131,6 +140,10 @@ namespace ArcCreate.Gameplay.Audio
                 }
 
                 pauseScreen.SetActive(true);
+                if (gameplayData.EnablePracticeMode.Value)
+                {
+                    hudParent.SetActive(false);
+                }
                 Services.Audio.Pause();
             }
         }
@@ -138,6 +151,7 @@ namespace ArcCreate.Gameplay.Audio
         private void OnPlayButton()
         {
             pauseScreen.SetActive(false);
+            hudParent.SetActive(true);
             Services.Audio.ResumeWithDelay(Values.DelayBeforeAudioResume, false);
             Services.Judgement.RefreshInputHandler();
             DisablePauseButton().Forget();
@@ -182,11 +196,20 @@ namespace ArcCreate.Gameplay.Audio
             SceneTransitionManager.Instance.SetTransition(transition);
             SceneTransitionManager.Instance.SwitchScene(SceneNames.SelectScene).Forget();
         }
+        
+        private void OnHideButton()
+        {
+            hidden = !hidden;
+            hideableParent.SetActive(!hidden);
+            hideOn.SetActive(hidden);
+            hideOff.SetActive(!hidden);
+            hudParent.SetActive(hidden || !gameplayData.EnablePracticeMode.Value);
+        }
 
         private void SetPracticeMode(bool enable)
         {
             practiceMenu.gameObject.SetActive(enable);
-            practiceTimingControl.gameObject.SetActive(enable);
+            hideButton.gameObject.SetActive(enable);
             pauseControl.SetActive(!enable);
         }
     }

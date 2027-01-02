@@ -1007,6 +1007,7 @@ Gameplay:
       Off: Repeat Off
       From: Set starting point
       To: Set ending point 
+    Timing: Timing
   Selection:
     SelectStatus:
       Singular: |-
@@ -1091,6 +1092,7 @@ Gameplay:
         ShowMsDifferenceDetail: Display exact miliseconds differences instead of EARLY / LATE.
         HidePause: Hide pause button
         PauseMode: Pause button behaviour
+        TimelineMode: Timeline behaviour
       Audio:
         Name: Audio
         Offset: Offset
@@ -1149,6 +1151,9 @@ Gameplay:
         doubleclick: Double tap
         hold: Long press
         disable: Disable
+      TimelineMode:
+        point: Point
+        drag: Drag
       EarlyLateTextPosition:
         middle: Middle
         bottom: Bottom

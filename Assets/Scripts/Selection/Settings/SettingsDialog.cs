@@ -22,6 +22,7 @@ namespace ArcCreate.Selection.Interface
         [SerializeField] private SettingsToggle earlyLatePerfectSetting;
         [SerializeField] private SettingsToggle hidePauseSetting;
         [SerializeField] private SettingsEnum pauseModeSetting;
+        [SerializeField] private SettingsEnum timelineModeSetting;
         [SerializeField] private Button openCreditButton;
         [SerializeField] private Button closeCreditButton;
         [SerializeField] private ScriptedAnimator creditAnimation;
@@ -90,6 +91,7 @@ namespace ArcCreate.Selection.Interface
 
             hidePauseSetting.Setup(Settings.HidePause);
             pauseModeSetting.Setup(Settings.PauseButtonMode, typeof(PauseButtonMode), "Gameplay.Selection.Settings.PauseMode");
+            timelineModeSetting.Setup(Settings.TimelineMode, typeof(TimelineMode), "Gameplay.Selection.Settings.TimelineMode");
             earlyLatePerfectSetting.Setup(Settings.ShowEarlyLatePerfect);
             colorblindModeSetting.Setup(Settings.EnableColorblind);
             classicArcColorSetting.Setup(Settings.ClassicArcParticle);

@@ -31,6 +31,7 @@ namespace ArcCreate
         public static readonly BoolSetting MirrorNotes = new BoolSetting("Gameplay.Mirror", false);
         public static readonly BoolSetting HidePause = new BoolSetting("Gameplay.HidePause", false);
         public static readonly IntSetting PauseButtonMode = new IntSetting("Gameplay.PauseMode", 0);
+        public static readonly IntSetting TimelineMode = new IntSetting("Gameplay.TimelineMode", 0);
 
         // Judgement
         public static readonly BoolSetting ShowMaxJudgement = new BoolSetting("Gameplay.Judgement.ShowMax", true);
